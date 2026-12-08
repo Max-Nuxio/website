@@ -6,8 +6,18 @@
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
+      // Cookie-toestemming (Google Consent Mode v2): standaard staat meten uit,
+      // pas na "Accepteren" mag Analytics cookies plaatsen.
+      var nuxioConsent = null;
+      try { nuxioConsent = localStorage.getItem("nuxio-consent"); } catch (e) {}
+      gtag('consent', 'default', {
+        analytics_storage: nuxioConsent === 'granted' ? 'granted' : 'denied',
+        ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+        wait_for_update: 500
+      });
+      gtag('set', 'ads_data_redaction', true);
       gtag('js', new Date());
-      gtag('config', 'G-H408BV1XFV');
+      gtag('config', 'G-H408BV1XFV', { anonymize_ip: true });
     </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -911,7 +921,7 @@
         </div>
 
         <div class="mt-10 pt-6 border-t border-ink/10">
-          <p class="text-xs text-muted">&copy; 2026 Nuxio | Max Paardekam</p>
+          <p class="text-xs text-muted">&copy; 2026 Nuxio | Max Paardekam · <button type="button" class="ck-link" data-cookie-settings>Cookie-instellingen</button></p>
         </div>
       </div>
     </footer>
@@ -1275,6 +1285,76 @@
           }
         });
       });
+    </script>
+    <!-- ===== COOKIEMELDING ===== -->
+    <style>
+      .ck {
+        position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 100;
+        max-width: 460px; margin-left: auto;
+        background: #1E4534; color: #F7F5F0; border-radius: 8px; padding: 20px 22px;
+        font-family: "Figtree", sans-serif; font-size: 15px; line-height: 1.5;
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.22);
+        opacity: 0; transform: translateY(16px); visibility: hidden;
+        transition: opacity 220ms ease, transform 320ms cubic-bezier(0.23, 1, 0.32, 1), visibility 0s linear 320ms;
+      }
+      .ck.show { opacity: 1; transform: none; visibility: visible; transition: opacity 220ms ease, transform 320ms cubic-bezier(0.23, 1, 0.32, 1); }
+      .ck p { margin: 0; color: rgba(247, 245, 240, 0.85); }
+      .ck strong { display: block; font-family: "Outfit", sans-serif; font-size: 17px; color: #fff; margin-bottom: 4px; }
+      .ck-row { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+      .ck-row button {
+        flex: 1; min-height: 44px; padding: 0 16px; border: 0; border-radius: 4px; cursor: pointer;
+        font: 700 15px/1 "Outfit", sans-serif; transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 180ms ease;
+      }
+      .ck-row button:active { transform: scale(0.97); }
+      .ck-yes { background: #F7F5F0; color: #1E4534; }
+      .ck-no { background: transparent; color: #F7F5F0; box-shadow: inset 0 0 0 1.5px rgba(247, 245, 240, 0.35); }
+      @media (hover: hover) and (pointer: fine) {
+        .ck-yes:hover { background: #fff; }
+        .ck-no:hover { box-shadow: inset 0 0 0 1.5px #F7F5F0; }
+      }
+      .ck-link { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; }
+      @media (prefers-reduced-motion: reduce) { .ck, .ck.show { transition: none; } }
+    </style>
+    <div class="ck" id="cookieBar" role="dialog" aria-live="polite" aria-labelledby="ckTitle">
+      <strong id="ckTitle"></strong>
+      <p id="ckText"></p>
+      <div class="ck-row">
+        <button type="button" class="ck-yes" id="ckYes"></button>
+        <button type="button" class="ck-no" id="ckNo"></button>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var TXT = {
+          nl: { t: "Even over cookies", p: "Nuxio gebruikt Google Analytics om te zien hoeveel mensen deze site bezoeken en welke pagina's ze lezen. Dat gebeurt alleen als jij het goedvindt.", y: "Accepteren", n: "Weigeren", link: "Cookie-instellingen" },
+          en: { t: "About cookies", p: "Nuxio uses Google Analytics to see how many people visit this site and which pages they read. Only if you agree.", y: "Accept", n: "Decline", link: "Cookie settings" }
+        };
+        var bar = document.getElementById("cookieBar");
+        function lang() { var l = document.documentElement.lang; return TXT[l] ? l : "nl"; }
+        function fill() {
+          var t = TXT[lang()];
+          document.getElementById("ckTitle").textContent = t.t;
+          document.getElementById("ckText").textContent = t.p;
+          document.getElementById("ckYes").textContent = t.y;
+          document.getElementById("ckNo").textContent = t.n;
+          document.querySelectorAll("[data-cookie-settings]").forEach(function (el) { el.textContent = t.link; });
+        }
+        function choose(v) {
+          try { localStorage.setItem("nuxio-consent", v); } catch (e) {}
+          gtag("consent", "update", { analytics_storage: v });
+          bar.classList.remove("show");
+        }
+        function open() { fill(); bar.classList.add("show"); }
+        document.getElementById("ckYes").addEventListener("click", function () { choose("granted"); });
+        document.getElementById("ckNo").addEventListener("click", function () { choose("denied"); });
+        document.querySelectorAll("[data-cookie-settings]").forEach(function (el) { el.addEventListener("click", open); });
+        // taalwissel volgen
+        new MutationObserver(fill).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+        fill();
+        var saved = null;
+        try { saved = localStorage.getItem("nuxio-consent"); } catch (e) {}
+        if (saved !== "granted" && saved !== "denied") setTimeout(open, 900);
+      })();
     </script>
   </body>
 </html>
