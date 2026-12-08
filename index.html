@@ -1375,5 +1375,213 @@
         if (saved !== "granted" && saved !== "denied") setTimeout(open, 900);
       })();
     </script>
+    <!-- ===== CHATBOT (praat alleen over Nuxio; backend: /api/chat) ===== -->
+    <style>
+      .nx-launch {
+        position: fixed; right: 20px; bottom: 20px; z-index: 90;
+        display: inline-flex; align-items: center; gap: 10px;
+        height: 54px; padding: 0 20px 0 16px; border: 0; border-radius: 4px; cursor: pointer;
+        font-family: var(--display); font-weight: 700; font-size: 16px; color: var(--white);
+        background: var(--green);
+        box-shadow: inset 0 3px 0 rgba(255,255,255,.18), inset 3px 0 0 rgba(255,255,255,.08), inset 0 -4px 0 rgba(0,0,0,.28), inset -3px 0 0 rgba(0,0,0,.16), 0 10px 30px rgba(20,48,36,.28);
+        transition: transform 260ms var(--ease-out), opacity 200ms ease, background-color 200ms ease;
+      }
+      .nx-launch svg { width: 26px; height: 19px; }
+      .nx-launch:active { transform: scale(.97); }
+      @media (hover: hover) and (pointer: fine) { .nx-launch:hover { background: var(--green-deep); } }
+      .nx-launch.hide { opacity: 0; transform: translateY(12px) scale(.96); pointer-events: none; }
+      body.nx-ck-open .nx-launch { transform: translateY(var(--nx-ck-shift, 0px)); }
+
+      .nx-panel {
+        position: fixed; right: 20px; bottom: 20px; z-index: 95;
+        width: min(400px, calc(100vw - 32px)); height: min(620px, calc(100dvh - 40px));
+        display: flex; flex-direction: column; overflow: hidden;
+        background: var(--cream); border-radius: 8px;
+        box-shadow: 0 24px 70px rgba(20,48,36,.30), 0 0 0 1px rgba(20,48,36,.08);
+        transform-origin: bottom right;
+        opacity: 0; transform: translateY(14px) scale(.97); visibility: hidden;
+        transition: opacity 200ms ease, transform 320ms var(--ease-out), visibility 0s linear 320ms;
+      }
+      .nx-panel.open { opacity: 1; transform: none; visibility: visible; transition: opacity 200ms ease, transform 320ms var(--ease-out); }
+
+      .nx-head { display: flex; align-items: center; gap: 12px; padding: 16px 16px 16px 18px; background: var(--green-deep); color: var(--cream); }
+      .nx-head svg.m { width: 34px; height: 24px; flex: none; }
+      .nx-head b { display: block; font-family: var(--display); font-size: 17px; color: #fff; line-height: 1.2; }
+      .nx-head small { display: block; font-size: 13px; color: rgba(247,245,240,.72); }
+      .nx-close { margin-left: auto; width: 40px; height: 40px; border: 0; border-radius: 4px; background: transparent; color: var(--cream); cursor: pointer; display: grid; place-items: center; }
+      .nx-close:hover { background: rgba(255,255,255,.08); }
+
+      .nx-log { flex: 1; overflow-y: auto; padding: 18px 16px 8px; display: flex; flex-direction: column; gap: 10px; overscroll-behavior: contain; }
+      .nx-msg { max-width: 86%; padding: 11px 14px; border-radius: 6px; font-size: 15px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; animation: nxIn 260ms var(--ease-out) both; }
+      .nx-msg.bot { align-self: flex-start; background: var(--white); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); border-bottom-left-radius: 2px; }
+      .nx-msg.user { align-self: flex-end; background: var(--green); color: #fff; border-bottom-right-radius: 2px; }
+      .nx-msg a { color: var(--green); font-weight: 600; }
+      .nx-msg .btn { --bh: 44px; margin-top: 10px; padding: 0 18px; font-size: 15px; color: #fff; }
+      @keyframes nxIn { from { opacity: 0; transform: translateY(6px); } }
+
+      /* typen = drie steentjes die gemetseld worden */
+      .nx-typing { align-self: flex-start; display: flex; gap: 4px; padding: 14px; background: var(--white); border-radius: 6px; box-shadow: inset 0 0 0 1px var(--line); }
+      .nx-typing i { width: 14px; height: 8px; border-radius: 1px; background: var(--green); box-shadow: inset 0 2px 0 rgba(255,255,255,.18), inset 0 -2px 0 rgba(0,0,0,.25); animation: nxBrick 1s var(--ease-in-out) infinite; }
+      .nx-typing i:nth-child(2) { animation-delay: .15s; } .nx-typing i:nth-child(3) { animation-delay: .3s; }
+      @keyframes nxBrick { 0%, 100% { transform: translateY(0); opacity: .35; } 40% { transform: translateY(-5px); opacity: 1; } }
+
+      .nx-sugg { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px 12px; }
+      .nx-sugg button { border: 0; cursor: pointer; padding: 8px 12px; border-radius: 4px; font: 600 14px var(--body); color: var(--green-deep); background: var(--white); box-shadow: inset 0 0 0 1.5px rgba(42,92,69,.35); transition: background-color 160ms ease, transform 160ms var(--ease-out); }
+      .nx-sugg button:active { transform: scale(.97); }
+      @media (hover: hover) and (pointer: fine) { .nx-sugg button:hover { background: #eef3ef; } }
+
+      .nx-form { display: flex; gap: 8px; padding: 12px 12px 8px; border-top: 1px solid var(--line); background: var(--white); }
+      .nx-form input { flex: 1; min-width: 0; height: 46px; padding: 0 14px; border: 0; border-radius: 4px; background: var(--cream); font: 16px var(--body); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+      .nx-form input::placeholder { color: var(--muted); opacity: 1; }
+      .nx-form input:focus { outline: none; box-shadow: inset 0 0 0 2px var(--green); }
+      .nx-form button { --bh: 46px; width: 46px; padding: 0; }
+      .nx-form button:disabled { opacity: .5; cursor: default; }
+      .nx-fine { margin: 0; padding: 0 14px 12px; background: var(--white); font-size: 12px; line-height: 1.4; color: var(--muted); }
+
+      @media (max-width: 560px) {
+        .nx-launch { right: 14px; bottom: 14px; height: 50px; padding: 0 16px 0 14px; font-size: 15px; }
+        .nx-panel { right: 0; bottom: 0; width: 100vw; height: 100dvh; border-radius: 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .nx-panel, .nx-launch, .nx-msg { transition: none; animation: none; }
+        .nx-typing i { animation: none; opacity: .7; }
+      }
+    </style>
+
+    <button type="button" class="nx-launch" id="nxLaunch" aria-controls="nxPanel" aria-expanded="false">
+      <svg viewBox="110 180 590 415" aria-hidden="true"><polygon points="265,192 390,192 243,583 122,583" fill="#F7F5F0"/><polygon points="400,228 483,383 428,527 343,375" fill="#F7F5F0" opacity=".75"/><polygon points="567,192 688,192 548,583 428,583" fill="#F7F5F0"/></svg>
+      <span id="nxLaunchTxt">Vraag het Nuxio</span>
+    </button>
+
+    <section class="nx-panel" id="nxPanel" role="dialog" aria-modal="false" aria-labelledby="nxTitle">
+      <header class="nx-head">
+        <svg class="m" viewBox="110 180 590 415" aria-hidden="true"><polygon points="265,192 390,192 243,583 122,583" fill="#F7F5F0"/><polygon points="400,228 483,383 428,527 343,375" fill="#3A7A5C"/><polygon points="567,192 688,192 548,583 428,583" fill="#F7F5F0"/></svg>
+        <div><b id="nxTitle">Vraag het Nuxio</b><small id="nxSub">AI-assistent, alleen over Nuxio</small></div>
+        <button type="button" class="nx-close" id="nxClose" aria-label="Sluiten"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      </header>
+      <div class="nx-log" id="nxLog" aria-live="polite"></div>
+      <div class="nx-sugg" id="nxSugg"></div>
+      <form class="nx-form" id="nxForm" autocomplete="off">
+        <input id="nxInput" type="text" maxlength="500" aria-label="Je vraag" />
+        <button class="btn btn-brick" id="nxSend" type="submit" aria-label="Verstuur"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </form>
+      <p class="nx-fine" id="nxFine"></p>
+    </section>
+
+    <script>
+      (function () {
+        var S = {
+          nl: {
+            launch: "Vraag het Nuxio", title: "Vraag het Nuxio", sub: "AI-assistent, alleen over Nuxio",
+            hello: "Hoi! Ik beantwoord je vragen over Nuxio: websites op maat, hoe het werkt en wat je kunt verwachten. Waar ben je benieuwd naar?",
+            ph: "Stel je vraag over Nuxio...", cta: "Plan een gesprek", close: "Sluiten", send: "Verstuur",
+            fine: "Antwoorden komen van AI (Google Gemini) en kunnen afwijken. Deel geen persoonlijke gegevens. Prijs en planning hoor je altijd van Max.",
+            sugg: ["Hoe werkt het?", "Wat kost een website?", "Hoe snel staat mijn site live?", "Wie is Max?"],
+            err: "Geen verbinding. Probeer het opnieuw of mail naar support@nuxio.nl."
+          },
+          en: {
+            launch: "Ask Nuxio", title: "Ask Nuxio", sub: "AI assistant, Nuxio topics only",
+            hello: "Hi! I answer your questions about Nuxio: custom websites, how it works and what to expect. What would you like to know?",
+            ph: "Ask your question about Nuxio...", cta: "Plan a call", close: "Close", send: "Send",
+            fine: "Answers are generated by AI (Google Gemini) and may be off. Don't share personal details. Price and planning always come from Max.",
+            sugg: ["How does it work?", "What does a website cost?", "How fast is my site live?", "Who is Max?"],
+            err: "No connection. Try again or email support@nuxio.nl."
+          }
+        };
+        var $ = function (id) { return document.getElementById(id); };
+        var launch = $("nxLaunch"), panel = $("nxPanel"), log = $("nxLog"), sugg = $("nxSugg"), form = $("nxForm"), input = $("nxInput"), send = $("nxSend");
+        var history = [], busy = false, started = false;
+        var L = function () { return document.documentElement.lang === "en" ? "en" : "nl"; };
+
+        function esc(s) { return s.replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+        function linkify(s) { return esc(s).replace(/support@nuxio\.nl/g, '<a href="mailto:support@nuxio.nl">support@nuxio.nl</a>'); }
+
+        function add(role, text, cta) {
+          var d = document.createElement("div");
+          d.className = "nx-msg " + role;
+          d.innerHTML = role === "bot" ? linkify(text) : esc(text);
+          if (cta) {
+            var a = document.createElement("a");
+            a.className = "btn btn-brick"; a.href = "#contact";
+            a.innerHTML = esc(S[L()].cta) + ' <span class="arrow" aria-hidden="true">&rarr;</span>';
+            a.addEventListener("click", function () { close(); });
+            d.appendChild(document.createElement("br"));
+            d.appendChild(a);
+          }
+          log.appendChild(d);
+          log.scrollTop = log.scrollHeight;
+        }
+        function typing(on) {
+          var t = log.querySelector(".nx-typing");
+          if (on && !t) { t = document.createElement("div"); t.className = "nx-typing"; t.innerHTML = "<i></i><i></i><i></i>"; log.appendChild(t); log.scrollTop = log.scrollHeight; }
+          if (!on && t) t.remove();
+        }
+        function renderSugg() {
+          sugg.innerHTML = "";
+          if (history.length) return;
+          S[L()].sugg.forEach(function (q) {
+            var b = document.createElement("button"); b.type = "button"; b.textContent = q;
+            b.addEventListener("click", function () { ask(q); });
+            sugg.appendChild(b);
+          });
+        }
+        function applyLang() {
+          var t = S[L()];
+          $("nxLaunchTxt").textContent = t.launch; $("nxTitle").textContent = t.title; $("nxSub").textContent = t.sub;
+          input.placeholder = t.ph; $("nxFine").textContent = t.fine;
+          $("nxClose").setAttribute("aria-label", t.close); send.setAttribute("aria-label", t.send);
+          var first = log.querySelector(".nx-msg.bot");
+          if (first && !history.length) first.innerHTML = linkify(t.hello);
+          renderSugg();
+        }
+
+        function open() {
+          if (!started) { started = true; add("bot", S[L()].hello); renderSugg(); }
+          panel.classList.add("open"); launch.classList.add("hide"); launch.setAttribute("aria-expanded", "true");
+          setTimeout(function () { input.focus(); }, 60);
+        }
+        function close() {
+          panel.classList.remove("open"); launch.classList.remove("hide"); launch.setAttribute("aria-expanded", "false");
+        }
+
+        async function ask(q) {
+          q = (q || "").trim();
+          if (!q || busy) return;
+          busy = true; send.disabled = true; input.value = "";
+          add("user", q); sugg.innerHTML = ""; typing(true);
+          var past = history.slice(-8);
+          history.push({ role: "user", text: q });
+          try {
+            var r = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: q, history: past, lang: L() }) });
+            var data = await r.json();
+            typing(false);
+            var a = data.answer || S[L()].err;
+            add("bot", a, !!data.show_contact);
+            history.push({ role: "bot", text: a });
+          } catch (e) {
+            typing(false); add("bot", S[L()].err);
+          }
+          busy = false; send.disabled = false; input.focus();
+        }
+
+        launch.addEventListener("click", open);
+        $("nxClose").addEventListener("click", close);
+        document.addEventListener("keydown", function (e) { if (e.key === "Escape" && panel.classList.contains("open")) { close(); launch.focus(); } });
+        form.addEventListener("submit", function (e) { e.preventDefault(); ask(input.value); });
+
+        // taal volgt de NL/EN-wissel van de site
+        new MutationObserver(applyLang).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+        applyLang();
+
+        // niet achter de cookiemelding: knop schuift omhoog zolang die zichtbaar is
+        var ck = $("cookieBar");
+        function ckShift() {
+          var on = ck && ck.classList.contains("show");
+          document.body.classList.toggle("nx-ck-open", !!on);
+          if (on) document.body.style.setProperty("--nx-ck-shift", -(ck.offsetHeight + 12) + "px");
+        }
+        if (ck) { new MutationObserver(ckShift).observe(ck, { attributes: true, attributeFilter: ["class"] }); ckShift(); }
+      })();
+    </script>
   </body>
 </html>
