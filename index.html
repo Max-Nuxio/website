@@ -212,8 +212,10 @@
       }
       .wall.laid .b, .wall .b.on { opacity: 1; transform: none; }
       .wall.settled .b { transition: opacity 200ms ease, transform 220ms var(--ease-out); transition-delay: 0s !important; }
+      .wall .bv { transition: transform 220ms var(--ease-out); pointer-events: none; }
+      .wall .bh { pointer-events: all; }
       @media (hover: hover) and (pointer: fine) {
-        .wall.settled.interactive .b:hover { transform: translateY(-6px); }
+        .wall.settled.interactive .b:hover .bv { transform: translateY(-6px); }
       }
 
       /* ---------- Hero ---------- */
@@ -270,7 +272,7 @@
       /* ---------- Price statement ---------- */
       .price-grid {
         display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(40px, 7vw, 120px);
-        align-items: end;
+        align-items: start;
       }
       .price-grid .h2 .strike { position: relative; display: inline-block; }
       .price-grid .h2 .strike::after {
@@ -935,14 +937,21 @@
       }
       function brick(pts, d, face) {
         const g = document.createElementNS(SVGNS, "g");
+        const v = document.createElementNS(SVGNS, "g"); // zichtbare steen (beweegt bij hover)
+        v.setAttribute("class", "bv");
         const { inner, normals } = inset(pts, d);
         const n = pts.length;
         for (let i = 0; i < n; i++) {
           const j = (i + 1) % n;
           const t = normals[i][0] * LIGHT[0] + normals[i][1] * LIGHT[1];
-          g.appendChild(poly([pts[i], pts[j], inner[j], inner[i]], shade(face, t)));
+          v.appendChild(poly([pts[i], pts[j], inner[j], inner[i]], shade(face, t)));
         }
-        g.appendChild(poly(inner, face));
+        v.appendChild(poly(inner, face));
+        g.appendChild(v);
+        // vast, onzichtbaar hover-vlak: blijft staan als de steen optilt, dus geen gejitter
+        const hit = poly(pts, "transparent");
+        hit.setAttribute("class", "bh");
+        g.appendChild(hit);
         return g;
       }
 
