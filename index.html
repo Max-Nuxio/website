@@ -1237,7 +1237,9 @@
           const target = id === "#top" ? document.body : document.querySelector(id);
           if (!target) return;
           e.preventDefault();
-          const y = id === "#top" ? 0 : target.getBoundingClientRect().top + scrollY - 72;
+          // gewone secties: sla de lege bovenruimte over, zodat de kop ~40px onder de navigatie staat
+          const pad = target.classList.contains("sec") ? Math.max(0, parseFloat(getComputedStyle(target).paddingTop) - 40) : 0;
+          const y = id === "#top" ? 0 : target.getBoundingClientRect().top + scrollY - 72 + pad;
           scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" });
           if (a.id === "pileCta") setTimeout(() => document.getElementById("fName").focus({ preventScroll: true }), reduce ? 0 : 800);
         });
