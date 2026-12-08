@@ -319,16 +319,13 @@
       }
 
       /* ---------- Builder ---------- */
-      .builder-head { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 40px; align-items: start; }
-      .builder-head p { padding-top: 46px; } /* gelijk met de bovenkant van de kop */
-      @media (max-width: 900px) { .builder-head p { padding-top: 0; } }
-      .builder-head p { font-size: 19px; color: var(--muted); max-width: 440px; }
       .builder {
-        margin-top: clamp(48px, 6vw, 80px);
-        display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px);
+        display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px);
         align-items: start;
       }
-      .stones { display: flex; flex-wrap: wrap; gap: 14px 12px; padding-left: 10px; }
+      /* intro gelijk met de bovenkant van de kop */
+      .b-lead { font-size: 19px; color: var(--muted); max-width: 440px; padding-top: 46px; }
+      .stones { display: flex; flex-wrap: wrap; gap: 14px 12px; padding-left: 10px; margin-top: clamp(40px, 5vw, 64px); }
       .stone {
         --face: var(--white);
         position: relative; display: inline-flex; align-items: center; gap: 10px;
@@ -364,34 +361,32 @@
       }
 
       .pile {
-        background: var(--white); border-radius: 6px; padding: 28px;
+        background: var(--white); border-radius: 6px; padding: 28px; margin-top: 32px;
         box-shadow: inset 0 0 0 1px var(--line);
-        position: sticky; top: 100px;
       }
       .pile h3 { font-size: 24px; font-weight: 800; }
       .pile .count { color: var(--muted); font-size: 15px; margin-top: 6px; }
-      .pile-stack {
-        display: flex; flex-direction: column-reverse; gap: 6px; margin: 22px 0 24px; min-height: 120px;
-        justify-content: flex-start;
+      /* gekozen bouwstenen = een muur die laag voor laag groeit */
+      .pile-wall { width: 100%; margin: 24px 0 26px; overflow: visible; }
+      .pile-wall .slot { fill: none; stroke: rgba(22, 26, 23, 0.16); stroke-width: 1.5; stroke-dasharray: 4 4; }
+      .pile-wall .wb { transition: transform 460ms var(--ease-out), opacity 300ms ease; }
+      .pile-wall .wb.drop { transform: translateY(-30px); opacity: 0; }
+      .pile-wall text {
+        fill: #fff; font-family: var(--display); font-weight: 600; letter-spacing: -0.005em;
+        text-anchor: middle; dominant-baseline: central; pointer-events: none;
       }
-      .pile-stack .pb {
-        align-self: flex-start; padding: 8px 16px; font: 600 14px/1.2 var(--display); color: var(--white);
-        background: var(--green); transform: skewX(-14deg); border-radius: 2px;
-        box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.18), inset 0 -3px 0 rgba(0, 0, 0, 0.28);
-        transition: opacity 260ms ease, transform 360ms var(--ease-out);
-      }
-      @starting-style {
-        .pile-stack .pb { opacity: 0; transform: skewX(-14deg) translateY(-18px); }
-      }
-      .pile-stack .pb:nth-child(even) { margin-left: 22px; }
-      .pile-stack .pb > span { display: block; transform: skewX(14deg); }
       .pile .btn { width: 100%; }
       .pile .fine { margin-top: 14px; font-size: 13px; color: var(--muted); }
       @media (max-width: 900px) {
-        .builder-head, .builder { grid-template-columns: minmax(0, 1fr); }
-        .pile { position: relative; top: 0; }
+        .builder { grid-template-columns: minmax(0, 1fr); gap: 0; }
+        .b-main, .b-side { display: contents; }
+        .b-head { order: 1; }
+        .b-lead { order: 2; padding-top: 0; margin-top: 20px; }
+        .stones { order: 3; margin-top: 32px; }
+        .pile { order: 4; margin-top: 32px; }
         .stone { min-height: 52px; padding: 0 18px; font-size: 15px; }
       }
+      @media (prefers-reduced-motion: reduce) { .pile-wall .wb { transition: none; } }
 
       /* ---------- For whom ---------- */
       .whom-title { font-weight: 700; font-size: clamp(22px, 2.2vw, 30px); color: var(--green); letter-spacing: -0.015em; }
@@ -601,22 +596,24 @@
       <!-- ===== BOUWSTENEN ===== -->
       <section class="sec" id="bouwstenen" aria-labelledby="build-title">
         <div class="wrap">
-          <div class="builder-head">
-            <div class="rv">
-              <span class="kicker" data-i18n="build.kicker">Bouwstenen</span>
-              <h2 class="h2" id="build-title" data-i18n="build.title">Waar bouwen we jouw site van?</h2>
-            </div>
-            <p class="rv d1" data-i18n="build.lead">Tik aan wat je nodig hebt. Je lijstje gaat mee naar het gesprek, zodat we meteen weten waar we het over hebben.</p>
-          </div>
           <div class="builder">
-            <div class="stones rv" id="stones" role="group" aria-label="Bouwstenen"></div>
-            <aside class="pile rv d1" aria-live="polite">
-              <h3 data-i18n="build.pile">Jouw site</h3>
-              <p class="count" id="pileCount"></p>
-              <div class="pile-stack" id="pileStack"></div>
-              <a class="btn btn-brick" href="#contact" id="pileCta"><span data-i18n="cta">Plan een gesprek</span><span class="arrow" aria-hidden="true">&rarr;</span></a>
-              <p class="fine" data-i18n="build.fine">Geen verplichting. De prijs volgt na het gesprek.</p>
-            </aside>
+            <div class="b-main">
+              <div class="b-head rv">
+                <span class="kicker" data-i18n="build.kicker">Bouwstenen</span>
+                <h2 class="h2" id="build-title" data-i18n="build.title">Waar bouwen we jouw site van?</h2>
+              </div>
+              <div class="stones rv" id="stones" role="group" aria-label="Bouwstenen"></div>
+            </div>
+            <div class="b-side">
+              <p class="b-lead rv d1" data-i18n="build.lead">Tik aan wat je nodig hebt. Je lijstje gaat mee naar het gesprek, zodat we meteen weten waar we het over hebben.</p>
+              <aside class="pile rv d1" aria-live="polite">
+                <h3 data-i18n="build.pile">Jouw site</h3>
+                <p class="count" id="pileCount"></p>
+                <svg class="pile-wall" id="pileWall" aria-hidden="true"></svg>
+                <a class="btn btn-brick" href="#contact" id="pileCta"><span data-i18n="cta">Plan een gesprek</span><span class="arrow" aria-hidden="true">&rarr;</span></a>
+                <p class="fine" data-i18n="build.fine">Geen verplichting. De prijs volgt na het gesprek.</p>
+              </aside>
+            </div>
           </div>
         </div>
       </section>
@@ -1049,7 +1046,8 @@
 
       /* ================= BUILDER ================= */
       const stonesEl = document.getElementById("stones");
-      const pileStack = document.getElementById("pileStack");
+      const pileWall = document.getElementById("pileWall");
+      let wallPrev = new Set();
       const pileCount = document.getElementById("pileCount");
       function renderStones() {
         const t = T[lang];
@@ -1075,26 +1073,76 @@
         });
         renderPile(true);
       }
+      // volgorde: vaste stenen eerst, daarna in de volgorde waarin de bezoeker ze aantikt
+      function pickedIds() {
+        const st = T[lang].stones;
+        return [...st.filter((x) => x[2]).map((x) => x[0]), ...picked];
+      }
       function labelsPicked() {
-        return T[lang].stones.filter(([id, , locked]) => locked || picked.has(id)).map((s) => s[1]);
+        const st = T[lang].stones;
+        return pickedIds().map((id) => st.find((x) => x[0] === id)[1]);
+      }
+      function renderWall(animate) {
+        const st = T[lang].stones;
+        const ids = pickedIds();
+        const W = pileWall.clientWidth || 320;
+        const rows = Math.ceil(st.length / 2), rowH = 42, gap = 6, slant = rowH * 0.42, shift = 18;
+        const H = rows * rowH + (rows - 1) * gap;
+        const bw = (W - slant - shift - gap) / 2;
+        pileWall.setAttribute("viewBox", "0 0 " + W + " " + H);
+        pileWall.style.height = H + "px";
+        pileWall.textContent = "";
+        for (let i = 0; i < rows * 2; i++) {
+          const r = Math.floor(i / 2), c = i % 2;
+          const y = H - (r + 1) * rowH - r * gap;
+          const x = (r % 2 ? shift : 0) + c * (bw + gap); // verspringend verband, net als een echte muur
+          const pts = [[x + slant, y], [x + bw + slant, y], [x + bw, y + rowH], [x, y + rowH]];
+          const id = ids[i];
+          if (!id) {
+            const slot = poly(pts, "none");
+            slot.setAttribute("class", "slot");
+            pileWall.appendChild(slot);
+            continue;
+          }
+          const g = brick(pts, 5, FACES_LIGHT[i % FACES_LIGHT.length]);
+          g.classList.add("wb");
+          const tx = document.createElementNS(SVGNS, "text");
+          tx.setAttribute("x", (x + slant / 2 + bw / 2).toFixed(1));
+          tx.setAttribute("y", (y + rowH / 2).toFixed(1));
+          tx.textContent = st.find((s2) => s2[0] === id)[1];
+          g.appendChild(tx);
+          pileWall.appendChild(g);
+          let fs = 13.5;
+          tx.style.fontSize = fs + "px";
+          const maxW = bw - slant - 14;
+          while (tx.getComputedTextLength() > maxW && fs > 11) { fs -= 0.5; tx.style.fontSize = fs + "px"; }
+          if (tx.getComputedTextLength() > maxW && tx.textContent.includes(" ")) {
+            // te lang voor één regel: over twee regels verdelen
+            const words = tx.textContent.split(" ");
+            const cut = Math.ceil(words.length / 2);
+            const lines = [words.slice(0, cut).join(" "), words.slice(cut).join(" ")];
+            tx.textContent = "";
+            fs = 11.5;
+            tx.style.fontSize = fs + "px";
+            lines.forEach((ln, k) => {
+              const ts = document.createElementNS(SVGNS, "tspan");
+              ts.setAttribute("x", tx.getAttribute("x"));
+              ts.setAttribute("dy", k === 0 ? "-0.55em" : "1.1em");
+              ts.textContent = ln;
+              tx.appendChild(ts);
+            });
+          }
+          if (animate && !reduce && !wallPrev.has(id)) {
+            g.classList.add("drop");
+            g.getBoundingClientRect();
+            setTimeout(() => g.classList.remove("drop"), 20);
+          }
+        }
+        wallPrev = new Set(ids);
       }
       function renderPile(rebuild) {
-        const t = T[lang];
-        const want = labelsPicked();
-        if (rebuild) pileStack.textContent = "";
-        [...pileStack.children].forEach((c) => { if (!want.includes(c.dataset.label)) c.remove(); });
-        const have = [...pileStack.children].map((c) => c.dataset.label);
-        want.forEach((l) => {
-          if (have.includes(l)) return;
-          const d = document.createElement("div");
-          d.className = "pb";
-          d.dataset.label = l;
-          const s = document.createElement("span");
-          s.textContent = l;
-          d.appendChild(s);
-          pileStack.appendChild(d);
-        });
-        pileCount.textContent = t["build.count"](picked.size);
+        renderWall(!rebuild);
+        pileCount.textContent = T[lang]["build.count"](picked.size);
         syncForm();
       }
       function syncForm() {
@@ -1240,6 +1288,7 @@
           drawHero();
           heroWall.classList.add("laid", "settled");
           drawProcess();
+          renderWall(false);
         }, 180);
       });
     </script>
