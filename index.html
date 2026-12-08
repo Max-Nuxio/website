@@ -1237,9 +1237,17 @@
           const target = id === "#top" ? document.body : document.querySelector(id);
           if (!target) return;
           e.preventDefault();
-          // gewone secties: sla de lege bovenruimte over, zodat de kop ~40px onder de navigatie staat
-          const pad = target.classList.contains("sec") ? Math.max(0, parseFloat(getComputedStyle(target).paddingTop) - 40) : 0;
-          const y = id === "#top" ? 0 : target.getBoundingClientRect().top + scrollY - 72 + pad;
+          // gewone secties: de inhoud (ook het grote logo bij Over Max) komt ~40px onder de navigatie.
+          // Werkwijze is een sticky blok dat zelf al onder de nav centreert: daar precies op de sectie landen.
+          let y = 0;
+          if (id !== "#top") {
+            const wrap = target.classList.contains("sec") && target.querySelector(".wrap");
+            const free = innerHeight - 72, h = wrap ? wrap.getBoundingClientRect().height : 0;
+            const gapTop = wrap && h + 80 < free ? (free - h) / 2 : 40; // past het: midden in beeld, anders 40px onder de nav
+            y = wrap ? Math.max(wrap.getBoundingClientRect().top + scrollY - 72 - gapTop, target.getBoundingClientRect().top + scrollY - 72) // nooit een strook van de vorige sectie tonen
+              : target.classList.contains("process") ? target.getBoundingClientRect().top + scrollY
+              : target.getBoundingClientRect().top + scrollY - 72;
+          }
           scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" });
           if (a.id === "pileCta") setTimeout(() => document.getElementById("fName").focus({ preventScroll: true }), reduce ? 0 : 800);
         });
