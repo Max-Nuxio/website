@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="nl" class="scroll-smooth">
+<html lang="nl">
   <head>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-H408BV1XFV"></script>
@@ -21,17 +21,17 @@
     </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Nuxio: Professionele websites voor lokale MKB's</title>
-    <link rel="icon" href="favicon.png" type="image/png">
+    <title>Nuxio: Websites op maat voor lokale ondernemers</title>
+    <link rel="icon" href="favicon.ico" sizes="any" />
+    <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="icon" href="favicon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <meta
       name="description"
-      content="Nuxio bouwt professionele websites voor lokale ondernemers in Nederland. Klaar in 5 dagen, vanaf €599."
+      content="Nuxio bouwt websites op maat voor lokale ondernemers. Eerst een gesprek, dan een offerte op maat binnen een werkdag. Je spreekt direct met de bouwer."
     />
+    <meta name="theme-color" content="#2A5C45" />
 
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <!-- Google Fonts: Outfit (display) + Figtree (body) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -39,1256 +39,1292 @@
       rel="stylesheet"
     />
 
-    <!-- Lucide Icons CDN -->
-    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
-
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            colors: {
-              cream: "#F7F5F0",
-              ink: "#1A1A1A",
-              accent: "#2A5C45",
-              "accent-light": "#3A7A5C",
-              "accent-dark": "#1E4534",
-              muted: "#6B6B6B",
-            },
-            fontFamily: {
-              display: ["Outfit", "sans-serif"],
-              body: ["Figtree", "sans-serif"],
-            },
-          },
-        },
-      };
-    </script>
-
     <style>
-      /* Base */
-      * {
-        cursor: default;
-      }
-      a,
-      button,
-      [role="button"],
-      input[type="submit"],
-      label {
-        cursor: pointer;
-      }
-
-      /* Scroll-triggered animation classes */
-      .reveal {
-        opacity: 0;
-        transform: translateY(32px);
-        transition:
-          opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
-          transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-      }
-      .reveal.visible {
-        opacity: 1;
-        transform: translateY(0);
-      }
-      .reveal-delay-1 { transition-delay: 0.1s; }
-      .reveal-delay-2 { transition-delay: 0.2s; }
-      .reveal-delay-3 { transition-delay: 0.3s; }
-      .reveal-delay-4 { transition-delay: 0.4s; }
-
-      /* Hero staggered entrance */
-      .hero-item {
-        opacity: 0;
-        transform: translateY(24px);
-        transition:
-          opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-          transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-      }
-      .hero-item.show {
-        opacity: 1;
-        transform: translateY(0);
+      /*
+        THESIS (Nuxio v2)
+        Concept: "Steen voor steen." Het Nuxio-logo is een N van afgeschuinde, schuine groene
+        platen. Die plaat wordt het bouwmateriaal van de hele site: een muur die zichzelf
+        metselt in de hero, een muur die per stap van de werkwijze een laag hoger wordt, en
+        bouwstenen die de bezoeker zelf aantikt om zijn site samen te stellen. Het verhaal:
+        elke site wordt met de hand op maat gebouwd, door een echte persoon (Max).
+        Surface: Decide/Learn (landingspagina). Eén idee per sectie.
+        Type: Outfit (display) + Figtree (body), bestaande huisstijl van Nuxio (site,
+        visitekaartjes, Instagram), dus herkenbaar.
+        Kleur: groen #2A5C45 = "gebouwd door Nuxio" (bakstenen, knoppen, actieve staat);
+        crème #F7F5F0 en wit als grond, inkt #161A17. Geen andere accentkleur.
+        Allowed patterns: afgeschuinde schuine stenen (uit het logo) als SVG met vlakke
+        facetkleuren; een muur met tanding (onafgemaakte rand) in de hero; scroll-gekoppelde
+        muur in de werkwijze (draait terug bij omhoog scrollen); aantikbare bouwstenen.
+        Bewust weg: prijzen, pakketkaarten, sjabloontaal, glas-nav, verlopen, eindeloze
+        loops, verzonnen klanten/cijfers.
+      */
+      :root {
+        --green: #2a5c45;
+        --green-deep: #1e4534;
+        --green-ink: #143024;
+        --green-light: #3a7a5c;
+        --cream: #f7f5f0;
+        --white: #ffffff;
+        --ink: #161a17;
+        --muted: #5f6661;
+        --line: rgba(22, 26, 23, 0.12);
+        --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+        --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+        --pad: clamp(20px, 5vw, 64px);
+        --max: 1240px;
+        --display: "Outfit", sans-serif;
+        --body: "Figtree", sans-serif;
       }
 
-      /* prefers-reduced-motion */
-      @media (prefers-reduced-motion: reduce) {
-        .reveal, .hero-item {
-          opacity: 1 !important;
-          transform: none !important;
-          transition: none !important;
+      *, *::before, *::after { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--cream);
+        color: var(--ink);
+        font-family: var(--body);
+        font-size: 17px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+      img, svg { display: block; }
+      a { color: inherit; }
+      h1, h2, h3 {
+        font-family: var(--display);
+        margin: 0;
+        letter-spacing: -0.025em;
+        line-height: 1.02;
+        text-wrap: balance;
+      }
+      p { margin: 0; text-wrap: pretty; }
+      :focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+      .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
+
+      /* ---------- Buttons ---------- */
+      .btn {
+        --bh: 54px;
+        display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+        min-height: var(--bh); padding: 0 26px;
+        font-family: var(--display); font-weight: 700; font-size: 16px; letter-spacing: -0.005em;
+        text-decoration: none; border: 0; cursor: pointer; border-radius: 4px;
+        transition: transform 160ms var(--ease-out), background-color 200ms ease, color 200ms ease, box-shadow 200ms ease;
+      }
+      .btn:active { transform: scale(0.97); }
+      /* Primaire knop = een steen: afgeschuinde rand via inset-schaduwen */
+      .btn-brick {
+        background: var(--green); color: var(--white);
+        box-shadow:
+          inset 0 3px 0 rgba(255, 255, 255, 0.18),
+          inset 3px 0 0 rgba(255, 255, 255, 0.08),
+          inset 0 -4px 0 rgba(0, 0, 0, 0.28),
+          inset -3px 0 0 rgba(0, 0, 0, 0.16);
+      }
+      .btn-brick .arrow { transition: transform 200ms var(--ease-out); }
+      .btn-ghost {
+        background: transparent; color: var(--ink);
+        box-shadow: inset 0 0 0 2px var(--line);
+      }
+      .on-green .btn-brick { background: var(--cream); color: var(--green-deep); }
+      @media (hover: hover) and (pointer: fine) {
+        .btn-brick:hover { background: var(--green-deep); }
+        .btn-brick:hover .arrow { transform: translateX(4px); }
+        .btn-ghost:hover { box-shadow: inset 0 0 0 2px var(--ink); }
+        .on-green .btn-brick:hover { background: var(--white); }
+      }
+
+      /* ---------- Nav ---------- */
+      .nav {
+        position: fixed; inset: 0 0 auto 0; z-index: 50;
+        background: var(--cream);
+        border-bottom: 1px solid transparent;
+        transition: border-color 200ms ease;
+      }
+      .nav.scrolled { border-bottom-color: var(--line); }
+      .nav-in { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 24px; }
+      .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+      .logo svg { width: 34px; height: 24px; }
+      .logo span { font-family: var(--display); font-weight: 800; font-size: 24px; letter-spacing: -0.03em; }
+      .nav-links { display: flex; align-items: center; gap: 30px; }
+      .nav-links a.link {
+        font-size: 15px; font-weight: 500; text-decoration: none; position: relative; padding: 6px 0;
+      }
+      .nav-links a.link::after {
+        content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
+        background: var(--green); transform: scaleX(0); transform-origin: left;
+        transition: transform 220ms var(--ease-out);
+      }
+      @media (hover: hover) and (pointer: fine) {
+        .nav-links a.link:hover::after { transform: scaleX(1); }
+      }
+      .nav .btn { --bh: 44px; padding: 0 18px; font-size: 15px; }
+      .lang { display: inline-flex; border: 1.5px solid var(--line); border-radius: 4px; overflow: hidden; }
+      .lang button {
+        font: 600 12px/1 var(--body); letter-spacing: 0.04em; padding: 8px 10px;
+        background: transparent; color: var(--muted); border: 0; cursor: pointer;
+        transition: background-color 180ms ease, color 180ms ease;
+      }
+      .lang button.active { background: var(--green); color: var(--white); }
+      .menu-btn {
+        display: none; width: 44px; height: 44px; border: 0; background: transparent; cursor: pointer;
+        align-items: center; justify-content: center;
+      }
+      .menu-btn i { display: block; width: 22px; height: 2px; background: var(--ink); position: relative; transition: background-color 200ms ease; }
+      .menu-btn i::before, .menu-btn i::after {
+        content: ""; position: absolute; left: 0; width: 22px; height: 2px; background: var(--ink);
+        transition: transform 240ms var(--ease-out);
+      }
+      .menu-btn i::before { top: -7px; }
+      .menu-btn i::after { top: 7px; }
+      .menu-open .menu-btn i { background: transparent; }
+      .menu-open .menu-btn i::before { transform: translateY(7px) rotate(45deg); }
+      .menu-open .menu-btn i::after { transform: translateY(-7px) rotate(-45deg); }
+      .mobile-menu { display: none; }
+
+      @media (max-width: 900px) {
+        .nav-links { display: none; }
+        .menu-btn { display: inline-flex; }
+        .mobile-menu {
+          display: block; position: fixed; inset: 72px 0 auto 0; z-index: 49;
+          background: var(--cream); border-bottom: 1px solid var(--line);
+          padding: 8px var(--pad) 24px;
+          transform: translateY(-8px); opacity: 0; visibility: hidden;
+          transition: transform 240ms var(--ease-out), opacity 200ms ease, visibility 0s linear 240ms;
         }
-        html { scroll-behavior: auto !important; }
+        .menu-open .mobile-menu {
+          transform: none; opacity: 1; visibility: visible;
+          transition: transform 240ms var(--ease-out), opacity 200ms ease;
+        }
+        .mobile-menu a.link {
+          display: block; padding: 14px 0; font-family: var(--display); font-weight: 700;
+          font-size: 24px; text-decoration: none; border-bottom: 1px solid var(--line);
+        }
+        .mobile-menu .row { display: flex; gap: 12px; align-items: center; margin-top: 20px; }
+        .mobile-menu .btn { flex: 1; }
       }
 
-      /* Noise texture overlay for hero */
-      .noise-bg::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        opacity: 0.035;
-        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-        background-repeat: repeat;
-        background-size: 200px 200px;
+      /* ---------- Bricks (SVG) ---------- */
+      .wall { overflow: visible; }
+      .wall .b {
+        opacity: 0;
+        transform: translateY(-34px);
+        transition: opacity 420ms ease, transform 640ms var(--ease-out);
+      }
+      .wall.laid .b, .wall .b.on { opacity: 1; transform: none; }
+      .wall.settled .b { transition: opacity 200ms ease, transform 220ms var(--ease-out); transition-delay: 0s !important; }
+      .wall .bv { transition: transform 220ms var(--ease-out); pointer-events: none; }
+      .wall .bh { pointer-events: all; }
+      @media (hover: hover) and (pointer: fine) {
+        .wall.settled.interactive .b:hover .bv { transform: translateY(-6px); }
+      }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        position: relative; min-height: 100vh; min-height: 100svh;
+        display: flex; align-items: center; overflow: hidden;
+        padding: 120px 0 72px;
+      }
+      .hero-wall {
+        position: absolute; top: 0; right: 0; bottom: 0; width: 48vw;
+      }
+      .hero-wall svg { width: 100%; height: 100%; }
+      .hero .wrap { position: relative; z-index: 2; width: 100%; pointer-events: none; }
+      .hero-copy { max-width: min(600px, 41vw); pointer-events: auto; }
+      .hero h1 {
+        font-weight: 800;
+        font-size: clamp(46px, 5.6vw, 92px);
+      }
+      @media (max-width: 900px) { .hero-copy { max-width: 620px; } }
+      .hero h1 .g { color: var(--green); }
+      .hero .lead {
+        margin-top: 28px; max-width: 470px; font-size: clamp(18px, 1.5vw, 20px); color: var(--muted);
+      }
+      .hero .ctas { margin-top: 36px; display: flex; gap: 12px; flex-wrap: wrap; }
+      .hero .note { margin-top: 18px; font-size: 14px; color: var(--muted); }
+      .hero-in { opacity: 0; transform: translateY(18px); transition: opacity 700ms ease, transform 800ms var(--ease-out); }
+      .ready .hero-in { opacity: 1; transform: none; }
+      .ready .hero-in:nth-child(2) { transition-delay: 90ms; }
+      .ready .hero-in:nth-child(3) { transition-delay: 170ms; }
+      .ready .hero-in:nth-child(4) { transition-delay: 230ms; }
+
+      @media (max-width: 900px) {
+        .hero { display: block; padding: 104px 0 0; min-height: 0; }
+        .hero-wall { position: relative; width: 100%; height: 230px; margin-top: 48px; }
+      }
+
+      /* ---------- Section basics ---------- */
+      section { position: relative; }
+      .sec { padding: clamp(96px, 13vw, 168px) 0; }
+      .h2 { font-weight: 800; font-size: clamp(40px, 6vw, 84px); }
+      .kicker {
+        font-family: var(--display); font-weight: 600; font-size: 15px; color: var(--green);
+        margin-bottom: 20px; display: block;
+      }
+      .on-green { background: var(--green-deep); color: var(--cream); }
+      .on-green .kicker { color: #9cc4ae; }
+      .on-white { background: var(--white); }
+
+      .rv { opacity: 0; transform: translateY(26px); transition: opacity 700ms ease, transform 800ms var(--ease-out); }
+      .rv.in { opacity: 1; transform: none; }
+      .rv.d1 { transition-delay: 80ms; }
+      .rv.d2 { transition-delay: 160ms; }
+
+      /* ---------- Price statement ---------- */
+      .price-grid {
+        display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(40px, 7vw, 120px);
+        align-items: start;
+      }
+      .price-grid .h2 .strike { position: relative; display: inline-block; }
+      .price-grid .h2 .strike::after {
+        content: ""; position: absolute; left: -2%; right: -2%; top: 54%; height: 0.11em;
+        background: var(--green); transform: scaleX(0); transform-origin: left;
+        transition: transform 700ms var(--ease-in-out) 350ms;
+      }
+      .price-grid .rv.in .strike::after { transform: scaleX(1); }
+      .price-body p { font-size: 19px; color: var(--muted); }
+      .price-body p + p { margin-top: 16px; }
+      .facts { list-style: none; margin: 36px 0 0; padding: 0; }
+      .facts li {
+        display: flex; gap: 16px; align-items: baseline; padding: 14px 0;
+        border-top: 1px solid var(--line); font-weight: 600;
+      }
+      .facts li:last-child { border-bottom: 1px solid var(--line); }
+      .facts li span { color: var(--muted); font-weight: 400; margin-left: auto; text-align: right; font-size: 15px; }
+      @media (max-width: 900px) {
+        .price-grid { grid-template-columns: minmax(0, 1fr); align-items: start; }
+      }
+
+      /* ---------- Process (sticky, scroll-linked wall) ---------- */
+      .process { height: 460vh; }
+      .process-stick {
+        position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden;
+        display: flex; align-items: center;
+        padding-top: 72px; /* onder de vaste nav centreren */
+      }
+      .process-grid {
+        display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px);
+        align-items: center; width: 100%;
+      }
+      .process h2 { font-weight: 800; font-size: clamp(34px, 4.4vw, 60px); margin-bottom: 40px; }
+      .steps { display: grid; } /* alle stappen in één cel: hoogte = langste stap */
+      .step {
+        grid-area: 1 / 1;
+        opacity: 0; transform: translateY(16px); filter: blur(3px);
+        transition: opacity 360ms ease, transform 460ms var(--ease-out), filter 360ms ease;
         pointer-events: none;
       }
-
-      /* Geometric grid pattern for hero */
-      .grid-pattern::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background-image:
-          linear-gradient(rgba(42, 92, 69, 0.06) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(42, 92, 69, 0.06) 1px, transparent 1px);
-        background-size: 64px 64px;
-        pointer-events: none;
+      .step.active { opacity: 1; transform: none; filter: none; pointer-events: auto; }
+      .step h3 { font-weight: 800; font-size: clamp(30px, 3.4vw, 46px); color: var(--white); }
+      .step p { margin-top: 18px; font-size: 18px; color: rgba(247, 245, 240, 0.78); max-width: 460px; }
+      .course { display: flex; gap: 8px; margin-top: 34px; }
+      .course i {
+        display: block; height: 8px; flex: 1; max-width: 64px; background: rgba(247, 245, 240, 0.16);
+        transform: skewX(-22deg); position: relative; overflow: hidden;
+      }
+      .course i b {
+        position: absolute; inset: 0; background: #9cc4ae; transform: scaleX(0); transform-origin: left;
+      }
+      .process-wall { height: min(72vh, 620px); }
+      .process-wall svg { width: 100%; height: 100%; }
+      @media (max-width: 900px) {
+        .process-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; align-content: center; }
+        .process-wall { height: 30vh; order: -1; }
+        .process h2 { margin-bottom: 20px; font-size: 30px; }
+        .step p { font-size: 16px; margin-top: 12px; }
       }
 
-      /* Focus visible ring */
-      *:focus-visible {
-        outline: 2px solid #2a5c45;
-        outline-offset: 2px;
+      /* ---------- Builder ---------- */
+      .builder {
+        display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px);
+        align-items: start;
+      }
+      /* intro gelijk met de bovenkant van de kop */
+      .b-lead { font-size: 19px; color: var(--muted); max-width: 440px; padding-top: 46px; }
+      .stones { display: flex; flex-wrap: wrap; gap: 14px 12px; padding-left: 10px; margin-top: clamp(40px, 5vw, 64px); }
+      .stone {
+        --face: var(--white);
+        position: relative; display: inline-flex; align-items: center; gap: 10px;
+        min-height: 60px; padding: 0 24px;
+        font: 700 17px/1.1 var(--display); letter-spacing: -0.01em; color: var(--ink);
+        background: var(--face); border: 0; cursor: pointer; border-radius: 3px;
+        transform: skewX(-14deg);
+        box-shadow: inset 0 0 0 2px rgba(22, 26, 23, 0.14);
+        transition: transform 180ms var(--ease-out), background-color 220ms ease, color 220ms ease, box-shadow 220ms ease;
+      }
+      .stone > span { display: inline-flex; align-items: center; gap: 10px; transform: skewX(14deg); }
+      .stone .plus { width: 14px; height: 14px; position: relative; flex: none; transition: transform 240ms var(--ease-out); }
+      .stone .plus::before, .stone .plus::after {
+        content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 2px; background: currentColor;
+        transform: translate(-50%, -50%);
+      }
+      .stone .plus::after { transform: translate(-50%, -50%) rotate(90deg); }
+      .stone:active { transform: skewX(-14deg) scale(0.96); }
+      .stone[aria-pressed="true"] {
+        --face: var(--green); color: var(--white);
+        box-shadow:
+          inset 0 3px 0 rgba(255, 255, 255, 0.2),
+          inset 3px 0 0 rgba(255, 255, 255, 0.1),
+          inset 0 -5px 0 rgba(0, 0, 0, 0.3),
+          inset -3px 0 0 rgba(0, 0, 0, 0.18);
+      }
+      .stone[aria-pressed="true"] .plus { transform: rotate(45deg); }
+      .stone.locked { cursor: default; }
+      .stone.locked .plus { display: none; }
+      .stone.locked small { font: 500 12px/1 var(--body); opacity: 0.75; }
+      @media (hover: hover) and (pointer: fine) {
+        .stone:not(.locked):not([aria-pressed="true"]):hover { box-shadow: inset 0 0 0 2px var(--green); color: var(--green); }
       }
 
-      /* Nav scrolled state */
-      #navbar.scrolled {
-        border-bottom: 1px solid rgba(26, 26, 26, 0.1);
-        background: rgba(247, 245, 240, 0.95);
-        backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px);
+      .pile {
+        background: var(--white); border-radius: 6px; padding: 28px; margin-top: 32px;
+        box-shadow: inset 0 0 0 1px var(--line);
+      }
+      .pile h3 { font-size: 24px; font-weight: 800; }
+      .pile .count { color: var(--muted); font-size: 15px; margin-top: 6px; }
+      /* gekozen bouwstenen = een muur die laag voor laag groeit */
+      .pile-wall { width: 100%; margin: 24px 0 26px; overflow: visible; }
+      .pile-wall .slot { fill: none; stroke: rgba(22, 26, 23, 0.16); stroke-width: 1.5; stroke-dasharray: 4 4; }
+      .pile-wall .wb { transition: transform 460ms var(--ease-out), opacity 300ms ease; }
+      .pile-wall .wb.drop { transform: translateY(-30px); opacity: 0; }
+      .pile-wall text {
+        fill: #fff; font-family: var(--display); font-weight: 600; letter-spacing: -0.005em;
+        text-anchor: middle; dominant-baseline: central; pointer-events: none;
+      }
+      .pile .btn { width: 100%; }
+      .pile .fine { margin-top: 14px; font-size: 13px; color: var(--muted); }
+      @media (max-width: 900px) {
+        .builder { grid-template-columns: minmax(0, 1fr); gap: 0; }
+        .b-main, .b-side { display: contents; }
+        .b-head { order: 1; }
+        .b-lead { order: 2; padding-top: 0; margin-top: 20px; }
+        .stones { order: 3; margin-top: 32px; }
+        .pile { order: 4; margin-top: 32px; }
+        .stone { min-height: 52px; padding: 0 18px; font-size: 15px; }
+      }
+      @media (prefers-reduced-motion: reduce) { .pile-wall .wb { transition: none; } }
+
+      /* ---------- For whom ---------- */
+      .whom-title { font-weight: 700; font-size: clamp(22px, 2.2vw, 30px); color: var(--green); letter-spacing: -0.015em; }
+      .whom-list {
+        margin-top: 24px; font-family: var(--display); font-weight: 800;
+        font-size: clamp(32px, 5.4vw, 76px); line-height: 1.12; letter-spacing: -0.03em;
+      }
+      .whom-list span { color: rgba(22, 26, 23, 0.2); transition: color 260ms ease; }
+      .whom-list span.lit { color: var(--ink); }
+      .whom-list em { font-style: normal; color: var(--green); }
+      .whom-foot { margin-top: 40px; font-size: 19px; color: var(--muted); max-width: 560px; }
+
+      /* ---------- Max ---------- */
+      .max-grid {
+        display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(40px, 7vw, 120px); align-items: center;
+      }
+      .max-mark { aspect-ratio: 1.42; width: 100%; max-width: 520px; }
+      .max-mark svg { width: 100%; height: 100%; }
+      .max-copy p { font-size: 19px; color: var(--muted); margin-top: 20px; max-width: 540px; }
+      .max-copy p strong { color: var(--ink); font-weight: 600; }
+      .max-links { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 30px; }
+      .max-links a { font-weight: 600; text-decoration: none; border-bottom: 2px solid var(--green); padding-bottom: 2px; }
+      @media (max-width: 900px) {
+        .max-grid { grid-template-columns: minmax(0, 1fr); }
+        .max-mark { max-width: 300px; }
       }
 
-      /* Pricing card hover */
-      .price-card {
-        transition:
-          transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-          box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-      }
-      .price-card:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 12px 40px rgba(26, 26, 26, 0.1);
-      }
-
-      /* Button hover */
-      .btn-primary {
-        transition:
-          background-color 0.18s ease,
-          transform 0.18s ease,
-          box-shadow 0.18s ease;
-      }
-      .btn-primary:hover {
-        transform: translateY(-1px);
-        box-shadow: 0 4px 16px rgba(42, 92, 69, 0.25);
-      }
-      .btn-primary:active { transform: translateY(0); }
-      .btn-secondary {
-        transition:
-          background-color 0.18s ease,
-          border-color 0.18s ease;
-      }
-      .btn-secondary:hover {
-        background-color: rgba(26, 26, 26, 0.06);
-        border-color: #1a1a1a;
-      }
-
-      /* Pill tag hover */
-      .pill-tag {
-        transition:
-          background-color 0.18s ease,
-          color 0.18s ease,
-          border-color 0.18s ease;
-      }
-      .pill-tag:hover {
-        background-color: #2a5c45;
-        color: #ffffff;
-        border-color: #2a5c45;
-      }
-
-      /* Form select custom arrow */
-      select.form-input::-ms-expand { display: none; }
-
-      /* Language toggle */
-      .lang-toggle {
-        display: inline-flex;
-        align-items: center;
-        gap: 0;
-        border: 1.5px solid rgba(26, 26, 26, 0.15);
-        border-radius: 8px;
-        overflow: hidden;
-        font-size: 0.75rem;
-        font-weight: 600;
-        letter-spacing: 0.02em;
-        line-height: 1;
-        transition: border-color 0.18s ease;
-      }
-      .lang-toggle:hover { border-color: rgba(26, 26, 26, 0.3); }
-      .lang-toggle button {
-        padding: 6px 10px;
-        cursor: pointer;
-        transition: background-color 0.18s ease, color 0.18s ease;
-        background: transparent;
-        color: #6B6B6B;
-        border: none;
-        font-size: 0.75rem;
-        font-weight: 600;
-        line-height: 1;
-      }
-      .lang-toggle button.active {
-        background-color: #2A5C45;
-        color: #ffffff;
-      }
-      .lang-toggle button:not(.active):hover {
-        background-color: rgba(26, 26, 26, 0.06);
-        color: #1A1A1A;
-      }
-
-      /* Form input styles */
-      .form-input {
+      /* ---------- Contact ---------- */
+      .contact-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(40px, 7vw, 110px); }
+      .contact-grid .lead { margin-top: 24px; font-size: 19px; color: rgba(247, 245, 240, 0.78); max-width: 420px; }
+      .contact-grid .mail { margin-top: 32px; font-size: 16px; color: rgba(247, 245, 240, 0.78); }
+      .contact-grid .mail a { color: var(--cream); font-weight: 600; }
+      form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+      .field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+      .field.full { grid-column: 1 / -1; }
+      label { font-size: 14px; font-weight: 600; }
+      label .opt { font-weight: 400; opacity: 0.7; }
+      input, select, textarea {
+        font: 400 16px/1.4 var(--body); color: var(--cream);
+        background-color: rgba(0, 0, 0, 0.16); border: 0; border-radius: 4px; padding: 14px 16px;
+        box-shadow: inset 0 0 0 1.5px rgba(247, 245, 240, 0.18);
+        transition: box-shadow 180ms ease, background-color 180ms ease;
         width: 100%;
-        padding: 12px 16px;
-        border-radius: 8px;
-        border: 2px solid rgba(26, 26, 26, 0.15);
-        background-color: #F7F5F0;
-        color: #1A1A1A;
-        font-size: 0.875rem;
-        transition: border-color 0.18s ease;
       }
-      .form-input::placeholder { color: rgba(107, 107, 107, 0.6); }
-      .form-input:focus {
-        border-color: #2A5C45;
-        outline: none;
-        box-shadow: none;
+      input::placeholder, textarea::placeholder { color: rgba(247, 245, 240, 0.42); }
+      input:focus, select:focus, textarea:focus { outline: none; box-shadow: inset 0 0 0 2px #9cc4ae; background-color: rgba(0, 0, 0, 0.24); }
+      select {
+        appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 40px;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23F7F5F0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+        background-repeat: no-repeat; background-position: right 14px center; background-size: 16px;
+      }
+      select option { color: var(--ink); }
+      textarea { resize: vertical; min-height: 130px; }
+      .chosen { display: none; grid-column: 1 / -1; }
+      .chosen.has { display: block; }
+      .chosen .lbl { font-size: 14px; font-weight: 600; }
+      .chosen .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; padding-left: 4px; }
+      .chosen .chips span {
+        font: 600 13px/1 var(--display); padding: 8px 12px; background: var(--cream); color: var(--green-deep);
+        transform: skewX(-14deg); border-radius: 2px;
+        box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.6), inset 0 -3px 0 rgba(0, 0, 0, 0.18);
+      }
+      .chosen .chips span b { display: block; font-weight: 600; transform: skewX(14deg); }
+      .form-foot { grid-column: 1 / -1; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-top: 6px; }
+      .form-status { font-size: 15px; }
+      .form-done {
+        display: none; padding: 32px; border-radius: 6px; background: rgba(0, 0, 0, 0.16);
+        box-shadow: inset 0 0 0 1.5px rgba(247, 245, 240, 0.18);
+      }
+      .form-done h3 { font-size: 32px; font-weight: 800; color: var(--white); }
+      .form-done p { margin-top: 10px; color: rgba(247, 245, 240, 0.78); }
+      .sent form { display: none; }
+      .sent .form-done { display: block; }
+      @media (max-width: 900px) {
+        .contact-grid { grid-template-columns: minmax(0, 1fr); }
+        form { grid-template-columns: minmax(0, 1fr); }
+      }
+
+      /* ---------- Footer ---------- */
+      footer { padding: 72px 0 28px; overflow: hidden; }
+      .foot-top { display: flex; justify-content: space-between; gap: 40px; flex-wrap: wrap; }
+      .foot-top p { color: var(--muted); max-width: 320px; margin-top: 12px; }
+      .foot-cols { display: flex; gap: clamp(32px, 6vw, 88px); flex-wrap: wrap; }
+      .foot-cols h4 { font: 600 13px/1 var(--body); color: var(--muted); margin: 0 0 14px; letter-spacing: 0.02em; }
+      .foot-cols a { display: block; text-decoration: none; padding: 4px 0; font-weight: 500; }
+      @media (hover: hover) and (pointer: fine) { .foot-cols a:hover { color: var(--green); } }
+      .foot-bottom {
+        margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line);
+        display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+        font-size: 13px; color: var(--muted);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .rv, .hero-in { opacity: 1 !important; transform: none !important; transition: none !important; }
+        .wall .b { transition: opacity 200ms ease !important; transform: none !important; }
+        .step { transition: opacity 200ms ease; transform: none; filter: none; }
+        .price-grid .h2 .strike::after { transition: none; }
       }
     </style>
   </head>
 
-  <body class="bg-cream text-ink font-body antialiased">
-    <!-- ===== NAVIGATION ===== -->
-    <nav
-      id="navbar"
-      class="fixed top-0 left-0 right-0 z-50 bg-cream/80 backdrop-blur-sm transition-all duration-300"
-      role="navigation"
-      aria-label="Hoofdnavigatie"
-    >
-      <div class="max-w-6xl mx-auto px-6 lg:px-8">
-        <div class="flex items-center justify-between h-16 lg:h-20">
-          <!-- Logo -->
-          <a
-            href="#"
-            class="font-display font-extrabold text-2xl tracking-tight text-ink cursor-pointer"
-            aria-label="Nuxio home"
-          >
-            Nuxio
-          </a>
-
-          <!-- Desktop Nav -->
-          <div class="hidden md:flex items-center gap-8">
-            <a
-              href="#pakketten"
-              class="text-sm font-medium text-ink hover:text-accent transition-colors duration-180 cursor-pointer"
-              data-i18n="nav.packages"
-            >Pakketten</a>
-            <a
-              href="#contact"
-              class="text-sm font-medium text-ink hover:text-accent transition-colors duration-180 cursor-pointer"
-              data-i18n="nav.contact"
-            >Contact</a>
-            <!-- Language toggle -->
-            <div class="lang-toggle" role="group" aria-label="Taal selectie">
-              <button id="lang-nl" class="active" aria-label="Nederlands" data-lang="nl">NL</button>
-              <button id="lang-en" aria-label="English" data-lang="en">EN</button>
-            </div>
-            <a
-              href="mailto:support@nuxio.nl"
-              class="inline-flex items-center gap-2 bg-accent text-white text-sm font-semibold px-5 py-2.5 rounded-lg btn-primary cursor-pointer"
-            >
-              <span data-i18n="nav.cta">Vraag een offerte aan</span>
-            </a>
+  <body>
+    <!-- ===== NAV ===== -->
+    <header class="nav" id="nav">
+      <div class="wrap nav-in">
+        <a href="#top" class="logo" aria-label="Nuxio home">
+          <svg data-mark viewBox="110 180 590 415" aria-hidden="true"></svg>
+          <span>Nuxio</span>
+        </a>
+        <nav class="nav-links" aria-label="Hoofdnavigatie">
+          <a class="link" href="#werkwijze" data-i18n="nav.process">Werkwijze</a>
+          <a class="link" href="#bouwstenen" data-i18n="nav.build">Bouwstenen</a>
+          <a class="link" href="#max" data-i18n="nav.max">Over Max</a>
+          <div class="lang" role="group" aria-label="Taal">
+            <button type="button" data-lang="nl" class="active">NL</button>
+            <button type="button" data-lang="en">EN</button>
           </div>
-
-          <!-- Mobile Menu Button -->
-          <button
-            id="menu-toggle"
-            class="md:hidden flex items-center justify-center w-10 h-10 cursor-pointer"
-            aria-label="Open menu"
-            aria-expanded="false"
-          >
-            <i data-lucide="menu" class="w-6 h-6 text-ink"></i>
-          </button>
+          <a class="btn btn-brick" href="#contact" data-i18n="cta">Plan een gesprek</a>
+        </nav>
+        <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu"><i></i></button>
+      </div>
+    </header>
+    <div class="mobile-menu" id="mobileMenu">
+      <a class="link" href="#werkwijze" data-i18n="nav.process">Werkwijze</a>
+      <a class="link" href="#bouwstenen" data-i18n="nav.build">Bouwstenen</a>
+      <a class="link" href="#max" data-i18n="nav.max">Over Max</a>
+      <a class="link" href="#contact" data-i18n="nav.contact">Contact</a>
+      <div class="row">
+        <div class="lang" role="group" aria-label="Taal">
+          <button type="button" data-lang="nl" class="active">NL</button>
+          <button type="button" data-lang="en">EN</button>
         </div>
+        <a class="btn btn-brick" href="#contact" data-i18n="cta">Plan een gesprek</a>
+      </div>
+    </div>
 
-        <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden md:hidden pb-4" role="menu">
-          <div class="flex flex-col gap-1 pt-2 border-t border-ink/10">
-            <a
-              href="#pakketten"
-              class="block px-3 py-2.5 text-sm font-medium text-ink hover:text-accent hover:bg-accent/5 rounded-lg transition-colors duration-180 cursor-pointer"
-              role="menuitem"
-              data-i18n="nav.packages"
-            >Pakketten</a>
-            <a
-              href="#contact"
-              class="block px-3 py-2.5 text-sm font-medium text-ink hover:text-accent hover:bg-accent/5 rounded-lg transition-colors duration-180 cursor-pointer"
-              role="menuitem"
-              data-i18n="nav.contact"
-            >Contact</a>
-            <!-- Mobile language toggle -->
-            <div class="px-3 py-2">
-              <div class="lang-toggle" role="group" aria-label="Taal selectie">
-                <button id="lang-nl-mobile" class="active" aria-label="Nederlands" data-lang="nl">NL</button>
-                <button id="lang-en-mobile" aria-label="English" data-lang="en">EN</button>
+    <main id="top">
+      <!-- ===== HERO ===== -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="wrap">
+          <div class="hero-copy">
+            <h1 id="hero-title" class="hero-in" data-i18n-html="hero.title">Jouw website.<br /><span class="g">Steen voor steen</span> op&nbsp;maat.</h1>
+            <p class="lead hero-in" data-i18n="hero.lead">
+              Nuxio bouwt websites voor lokale ondernemers, vanaf nul en in de stijl van jouw zaak. Je spreekt direct met Max, de bouwer zelf.
+            </p>
+            <div class="ctas hero-in">
+              <a class="btn btn-brick" href="#contact"><span data-i18n="cta">Plan een gesprek</span><span class="arrow" aria-hidden="true">&rarr;</span></a>
+              <a class="btn btn-ghost" href="#werkwijze" data-i18n="hero.cta2">Zo werkt het</a>
+            </div>
+            <p class="note hero-in" data-i18n="hero.note">Offerte op maat binnen een werkdag. Een compacte site staat binnen 5 dagen live.</p>
+          </div>
+        </div>
+        <div class="hero-wall" aria-hidden="true"><svg class="wall interactive" id="heroWall"></svg></div>
+      </section>
+
+      <!-- ===== GEEN PRIJSLIJST ===== -->
+      <section class="sec on-white" aria-labelledby="price-title">
+        <div class="wrap price-grid">
+          <div class="rv">
+            <span class="kicker" data-i18n="price.kicker">Over prijzen</span>
+            <h2 class="h2" id="price-title" data-i18n-html="price.title">Geen <span class="strike">prijslijst.</span><br />Wel een eerlijke prijs.</h2>
+          </div>
+          <div class="price-body rv d1">
+            <p data-i18n="price.p1">Een kapper heeft iets anders nodig dan een fysio met een boekingssysteem. Daarom hangt hier geen prijskaartje aan een pakket.</p>
+            <p data-i18n="price.p2">Eerst praten we. Dan weet ik wat jij nodig hebt, en krijg je een offerte die precies bij jouw site past.</p>
+            <ul class="facts">
+              <li><b data-i18n="price.f1">Prijs na het gesprek</b><span data-i18n="price.f1s">niet vooraf gegokt</span></li>
+              <li><b data-i18n="price.f2">Offerte binnen een werkdag</b><span data-i18n="price.f2s">helder op papier</span></li>
+              <li><b data-i18n="price.f3">Betalen in twee delen</b><span data-i18n="price.f3s">50% vooraf, 50% bij oplevering</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== WERKWIJZE ===== -->
+      <section class="process on-green" id="werkwijze" aria-labelledby="process-title">
+        <div class="process-stick">
+          <div class="wrap process-grid">
+            <div>
+              <span class="kicker" data-i18n="process.kicker">Werkwijze</span>
+              <h2 id="process-title" data-i18n="process.title">Zo wordt jouw site gebouwd</h2>
+              <div class="steps" id="steps">
+                <div class="step active">
+                  <h3 data-i18n="process.s1t">We praten</h3>
+                  <p data-i18n="process.s1d">Jij vertelt over je zaak, je klanten en wat je website moet doen. Ik luister, stel vragen en denk mee. Nog niets vastgelegd, nog niets betaald.</p>
+                </div>
+                <div class="step">
+                  <h3 data-i18n="process.s2t">Je krijgt een offerte</h3>
+                  <p data-i18n="process.s2d">Binnen een werkdag: wat ik bouw, wanneer het live staat en wat het kost. Jij beslist. Ga je akkoord, dan betaal je 50% vooraf en de rest bij oplevering.</p>
+                </div>
+                <div class="step">
+                  <h3 data-i18n="process.s3t">Ik bouw</h3>
+                  <p data-i18n="process.s3d">Je site wordt vanaf nul ontworpen en gebouwd, in de stijl van jouw zaak. Mobielvriendelijk en met een contactformulier dat gewoon werkt.</p>
+                </div>
+                <div class="step">
+                  <h3 data-i18n="process.s4t">Je gaat live</h3>
+                  <p data-i18n="process.s4d">Een compacte site staat binnen 5 dagen live. Met een blog, boekingssysteem of webshop duurt het wat langer; die planning staat in je offerte. Daarna kan ik het onderhoud regelen.</p>
+                </div>
               </div>
+              <div class="course" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
             </div>
-            <a
-              href="mailto:support@nuxio.nl"
-              class="mt-2 flex items-center justify-center gap-2 bg-accent text-white text-sm font-semibold px-5 py-2.5 rounded-lg btn-primary cursor-pointer"
-              role="menuitem"
-            >
-              <span data-i18n="nav.cta">Vraag een offerte aan</span>
-            </a>
+            <div class="process-wall" aria-hidden="true"><svg class="wall" id="processWall"></svg></div>
           </div>
         </div>
-      </div>
-    </nav>
+      </section>
 
-    <!-- ===== HERO ===== -->
-    <section
-      id="hero"
-      class="relative min-h-screen flex items-center noise-bg grid-pattern overflow-hidden"
-      aria-label="Hero"
-    >
-      <div class="relative z-10 max-w-6xl mx-auto px-6 lg:px-8 py-32 lg:py-0">
-        <div class="max-w-3xl">
-          <h1
-            class="hero-item font-display font-extrabold text-5xl sm:text-6xl lg:text-7xl xl:text-[5.25rem] leading-[1.05] tracking-tight text-ink"
-            data-i18n-html="hero.headline"
-          >Jouw website.<br />Klaar in 5&nbsp;dagen.</h1>
-          <p
-            class="hero-item mt-6 text-lg sm:text-xl lg:text-2xl text-muted max-w-xl leading-relaxed"
-            data-i18n="hero.sub"
-          >
-            Professionele websites voor lokale ondernemers — vanaf&nbsp;€599.
-            Geen gedoe, gewoon live.
-          </p>
-          <div
-            class="hero-item mt-10 flex flex-col sm:flex-row gap-4"
-          >
-            <a
-              href="#pakketten"
-              class="inline-flex items-center justify-center gap-2 bg-accent text-white text-base font-semibold px-7 py-3.5 rounded-lg btn-primary"
-              data-i18n="hero.cta1"
-            >
-              Bekijk pakketten
-            </a>
-            <a
-              href="mailto:support@nuxio.nl"
-              class="inline-flex items-center justify-center gap-2 border-2 border-ink/20 text-ink text-base font-semibold px-7 py-3.5 rounded-lg btn-secondary"
-              data-i18n="hero.cta2"
-            >
-              Neem contact op
-            </a>
+      <!-- ===== BOUWSTENEN ===== -->
+      <section class="sec" id="bouwstenen" aria-labelledby="build-title">
+        <div class="wrap">
+          <div class="builder">
+            <div class="b-main">
+              <div class="b-head rv">
+                <span class="kicker" data-i18n="build.kicker">Bouwstenen</span>
+                <h2 class="h2" id="build-title" data-i18n="build.title">Waar bouwen we jouw site van?</h2>
+              </div>
+              <div class="stones rv" id="stones" role="group" aria-label="Bouwstenen"></div>
+            </div>
+            <div class="b-side">
+              <p class="b-lead rv d1" data-i18n="build.lead">Tik aan wat je nodig hebt. Je lijstje gaat mee naar het gesprek, zodat we meteen weten waar we het over hebben.</p>
+              <aside class="pile rv d1" aria-live="polite">
+                <h3 data-i18n="build.pile">Jouw site</h3>
+                <p class="count" id="pileCount"></p>
+                <svg class="pile-wall" id="pileWall" aria-hidden="true"></svg>
+                <a class="btn btn-brick" href="#contact" id="pileCta"><span data-i18n="cta">Plan een gesprek</span><span class="arrow" aria-hidden="true">&rarr;</span></a>
+                <p class="fine" data-i18n="build.fine">Geen verplichting. De prijs volgt na het gesprek.</p>
+              </aside>
+            </div>
           </div>
         </div>
-      </div>
+      </section>
 
-      <!-- Decorative geometric element -->
-      <div
-        class="hidden lg:block absolute top-1/2 -translate-y-1/2 right-12 xl:right-24 w-64 h-64 border-2 border-accent/15 rounded-full"
-        aria-hidden="true"
-      ></div>
-      <div
-        class="hidden lg:block absolute top-1/2 -translate-y-[40%] right-20 xl:right-32 w-40 h-40 border-2 border-accent/10 rotate-45"
-        aria-hidden="true"
-      ></div>
-    </section>
-
-    <!-- ===== VOOR WIE ===== -->
-    <section
-      id="voor-wie"
-      class="py-24 lg:py-32"
-      aria-labelledby="voor-wie-title"
-    >
-      <div class="max-w-6xl mx-auto px-6 lg:px-8">
-        <h2
-          id="voor-wie-title"
-          class="reveal font-display font-bold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-ink text-center"
-          data-i18n="forwhom.title"
-        >
-          Wij bouwen voor lokale ondernemers zoals:
-        </h2>
-
-        <div
-          class="reveal reveal-delay-1 mt-12 flex flex-wrap justify-center gap-3"
-          id="pill-tags"
-        >
-          <!-- Pills are populated by JS based on language -->
+      <!-- ===== VOOR WIE ===== -->
+      <section class="sec on-white" aria-labelledby="whom-title">
+        <div class="wrap">
+          <h2 class="whom-title rv" id="whom-title" data-i18n="whom.title">Voor de zaak om de hoek.</h2>
+          <p class="whom-list" id="whomList"></p>
+          <p class="whom-foot rv" data-i18n="whom.foot">Nog geen website, of een die aan vervanging toe is? Daar begin ik graag mee.</p>
         </div>
+      </section>
 
-        <p class="reveal reveal-delay-2 mt-8 text-center text-muted text-lg" data-i18n="forwhom.support">
-          Geen website? Verouderd design? Wij lossen het op.
-        </p>
-      </div>
-    </section>
-
-    <!-- ===== WERKWIJZE ===== -->
-    <section
-      id="werkwijze"
-      class="py-24 lg:py-32 bg-white"
-      aria-labelledby="werkwijze-title"
-    >
-      <div class="max-w-6xl mx-auto px-6 lg:px-8">
-        <h2
-          id="werkwijze-title"
-          class="reveal font-display font-bold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-ink text-center"
-          data-i18n="process.title"
-        >
-          Hoe het werkt
-        </h2>
-
-        <div
-          class="reveal reveal-delay-1 mt-16 grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12"
-        >
-          <!-- Step 1 -->
-          <div class="relative text-center px-4">
-            <div
-              class="reveal reveal-delay-1 inline-flex items-center justify-center w-14 h-14 rounded-full bg-accent text-white font-display font-bold text-xl mb-6"
-            >
-              1
+      <!-- ===== MAX ===== -->
+      <section class="sec" id="max" aria-labelledby="max-title">
+        <div class="wrap max-grid">
+          <div class="max-mark rv" aria-hidden="true"><svg data-mark data-big viewBox="110 180 590 415"></svg></div>
+          <div class="max-copy">
+            <span class="kicker rv" data-i18n="max.kicker">Over Nuxio</span>
+            <h2 class="h2 rv" id="max-title" data-i18n="max.title">Je praat met de bouwer.</h2>
+            <p class="rv d1" data-i18n-html="max.p1">Nuxio is van <strong>Max Paardekam</strong>, web developer uit Rotterdam. Naast Nuxio studeert hij Creative Software Development aan het Grafisch Lyceum Rotterdam.</p>
+            <p class="rv d1" data-i18n="max.p2">Geen accountmanager, geen ticketsysteem. Je belt, mailt en bespreekt alles met de persoon die jouw site bouwt.</p>
+            <div class="max-links rv d2">
+              <a href="https://www.instagram.com/nuxio.nl/" target="_blank" rel="noopener">Instagram</a>
+              <a href="https://www.facebook.com/profile.php?id=61597416925584" target="_blank" rel="noopener">Facebook</a>
+              <a href="https://www.linkedin.com/in/paardekam" target="_blank" rel="noopener">LinkedIn</a>
             </div>
-            <h3
-              class="reveal reveal-delay-1 font-display font-bold text-xl lg:text-2xl text-ink mb-3"
-              data-i18n="process.step1.title"
-            >
-              Gesprek
-            </h3>
-            <p class="reveal reveal-delay-1 text-muted leading-relaxed" data-i18n="process.step1.desc">
-              Wij luisteren naar jouw wensen en doelen.
-            </p>
-          </div>
-
-          <!-- Step 2 -->
-          <div class="relative text-center px-4">
-            <div
-              class="reveal reveal-delay-2 inline-flex items-center justify-center w-14 h-14 rounded-full bg-accent text-white font-display font-bold text-xl mb-6"
-            >
-              2
-            </div>
-            <h3
-              class="reveal reveal-delay-2 font-display font-bold text-xl lg:text-2xl text-ink mb-3"
-              data-i18n="process.step2.title"
-            >
-              Bouwen
-            </h3>
-            <p class="reveal reveal-delay-2 text-muted leading-relaxed" data-i18n="process.step2.desc">
-              Max bouwt jouw website op ons bewezen template.
-            </p>
-          </div>
-
-          <!-- Step 3 -->
-          <div class="relative text-center px-4">
-            <div
-              class="reveal reveal-delay-3 inline-flex items-center justify-center w-14 h-14 rounded-full bg-accent text-white font-display font-bold text-xl mb-6"
-            >
-              3
-            </div>
-            <h3
-              class="reveal reveal-delay-3 font-display font-bold text-xl lg:text-2xl text-ink mb-3"
-              data-i18n="process.step3.title"
-            >
-              Live in 5 dagen
-            </h3>
-            <p class="reveal reveal-delay-3 text-muted leading-relaxed" data-i18n="process.step3.desc">
-              Jij krijgt een professionele website, klaar voor gebruik.
-            </p>
           </div>
         </div>
+      </section>
 
-        <!-- Horizontal connecting line (desktop) -->
-        <div
-          class="hidden md:block relative mt-[-252px] mb-[200px] mx-auto max-w-2xl"
-          aria-hidden="true"
-        >
-          <div
-            class="absolute top-7 left-[calc(16.67%+28px)] right-[calc(16.67%+28px)] h-[2px] bg-accent/20"
-          ></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== PAKKETTEN ===== -->
-    <section
-      id="pakketten"
-      class="py-24 lg:py-32"
-      aria-labelledby="pakketten-title"
-    >
-      <div class="max-w-6xl mx-auto px-6 lg:px-8">
-        <h2
-          id="pakketten-title"
-          class="reveal font-display font-bold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-ink text-center"
-          data-i18n="packages.title"
-        >
-          Kies jouw pakket
-        </h2>
-
-        <div
-          class="reveal reveal-delay-1 mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-start"
-        >
-          <!-- STARTER -->
-          <div
-            class="price-card bg-white border-2 border-ink/10 rounded-2xl p-7 flex flex-col"
-          >
-            <span
-              class="text-sm font-semibold text-muted uppercase tracking-wider"
-              data-i18n="packages.starter.label"
-            >Starter</span>
-            <div class="mt-3 flex items-baseline gap-1">
-              <span class="font-display font-extrabold text-4xl text-ink"
-                >€599</span
-              >
-            </div>
-            <ul class="mt-6 space-y-3 flex-1">
-              <li class="flex items-start gap-3 text-sm text-ink/80">
-                <i data-lucide="check" class="w-4.5 h-4.5 mt-0.5 text-accent flex-shrink-0"></i>
-                <span data-i18n="packages.starter.f1">4 pagina's</span>
-              </li>
-              <li class="flex items-start gap-3 text-sm text-ink/80">
-                <i data-lucide="check" class="w-4.5 h-4.5 mt-0.5 text-accent flex-shrink-0"></i>
-                <span data-i18n="packages.starter.f2">Mobiel-vriendelijk</span>
-              </li>
-              <li class="flex items-start gap-3 text-sm text-ink/80">
-                <i data-lucide="check" class="w-4.5 h-4.5 mt-0.5 text-accent flex-shrink-0"></i>
-                <span data-i18n="packages.starter.f3">Contactformulier</span>
-              </li>
-              <li class="flex items-start gap-3 text-sm text-ink/80">
-                <i data-lucide="check" class="w-4.5 h-4.5 mt-0.5 text-accent flex-shrink-0"></i>
-                <span data-i18n="packages.starter.f4">Live in 5 dagen</span>
-              </li>
-            </ul>
-            <a
-              href="mailto:support@nuxio.nl?subject=Offerte%20-%20Starter%20pakket"
-              class="mt-8 block w-full text-center border-2 border-ink/15 text-ink text-sm font-semibold px-5 py-3 rounded-lg btn-secondary cursor-pointer"
-              data-i18n="packages.cta"
-            >
-              Kies dit pakket
-            </a>
+      <!-- ===== CONTACT ===== -->
+      <section class="sec on-green" id="contact" aria-labelledby="contact-title">
+        <div class="wrap contact-grid">
+          <div>
+            <span class="kicker rv" data-i18n="contact.kicker">Contact</span>
+            <h2 class="h2 rv" id="contact-title" data-i18n="contact.title">Vertel over je zaak.</h2>
+            <p class="lead rv d1" data-i18n="contact.lead">Laat weten wat je zoekt. Binnen een werkdag hoor je van me, en na ons gesprek krijg je een offerte op maat.</p>
+            <p class="mail rv d1"><span data-i18n="contact.mail">Liever mailen?</span> <a href="mailto:support@nuxio.nl">support@nuxio.nl</a></p>
           </div>
+          <div class="rv d1" id="formWrap">
+            <form id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+              <input type="hidden" name="access_key" value="08f64456-5c84-4c5e-b580-6853cf06552b" />
+              <input type="hidden" name="subject" value="Nieuwe aanvraag via nuxio.nl" />
+              <input type="hidden" name="from_name" value="Nuxio Website" />
+              <input type="hidden" name="bouwstenen" id="fStones" value="" />
+              <input type="checkbox" name="botcheck" style="display: none" tabindex="-1" autocomplete="off" />
 
-          <!-- BUSINESS (Most Popular) -->
-          <div
-            class="price-card bg-white border-2 border-accent rounded-2xl p-7 flex flex-col relative shadow-lg shadow-accent/5"
-          >
-            <div
-              class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-accent text-white text-xs font-bold uppercase tracking-wider px-4 py-1 rounded-full whitespace-nowrap"
-              data-i18n="packages.popular"
-            >
-              Meest gekozen
+              <div class="field">
+                <label for="fName" data-i18n="f.name">Naam</label>
+                <input id="fName" name="name" type="text" required autocomplete="name" data-i18n-ph="f.name_ph" placeholder="Jouw naam" />
+              </div>
+              <div class="field">
+                <label for="fMail" data-i18n="f.email">E-mail</label>
+                <input id="fMail" name="email" type="email" required autocomplete="email" data-i18n-ph="f.email_ph" placeholder="jouw@email.nl" />
+              </div>
+              <div class="field">
+                <label for="fPhone"><span data-i18n="f.phone">Telefoon</span> <span class="opt" data-i18n="f.opt">(optioneel)</span></label>
+                <input id="fPhone" name="phone" type="tel" autocomplete="tel" placeholder="06 12345678" />
+              </div>
+              <div class="field">
+                <label for="fWhat" data-i18n="f.what">Wat zoek je?</label>
+                <select id="fWhat" name="wat_zoek_je">
+                  <option value="Nieuwe website" data-i18n="f.o1">Een nieuwe website</option>
+                  <option value="Huidige site vernieuwen" data-i18n="f.o2">Mijn huidige site vernieuwen</option>
+                  <option value="Webshop of boekingssysteem" data-i18n="f.o3">Webshop of boekingssysteem</option>
+                  <option value="Onderhoud" data-i18n="f.o4">Alleen onderhoud</option>
+                  <option value="Weet ik nog niet" data-i18n="f.o5">Weet ik nog niet</option>
+                </select>
+              </div>
+              <div class="chosen" id="chosen">
+                <span class="lbl" data-i18n="f.chosen">Jouw bouwstenen</span>
+                <div class="chips" id="chosenChips"></div>
+              </div>
+              <div class="field full">
+                <label for="fMsg" data-i18n="f.msg">Over je zaak</label>
+                <textarea id="fMsg" name="message" required data-i18n-ph="f.msg_ph" placeholder="Wat voor zaak heb je, en wat moet je website voor je doen?"></textarea>
+              </div>
+              <div class="form-foot">
+                <button class="btn btn-brick" type="submit"><span data-i18n="f.send">Verstuur</span><span class="arrow" aria-hidden="true">&rarr;</span></button>
+                <span class="form-status" id="formStatus" role="status"></span>
+              </div>
+            </form>
+            <div class="form-done" id="formDone">
+              <h3 data-i18n="f.done_t">Bericht ontvangen.</h3>
+              <p data-i18n="f.done_p">Bedankt! Binnen een werkdag neem ik contact met je op.</p>
             </div>
-            <span
-              class="text-sm font-semibold text-accent uppercase tracking-wider"
-              data-i18n="packages.business.label"
-            >Business</span>
-            <div class="mt-3 flex items-baseline gap-1">
-              <span class="font-display font-extrabold text-4xl text-ink"
-                >€899</span
-              >
-            </div>
-            <ul class="mt-6 space-y-3 flex-1">
-              <li class="flex items-start gap-3 text-sm text-ink/80">
-                <i data-lucide="check" class="w-4.5 h-4.5 mt-0.5 text-accent flex-shrink-0"></i>
-                <span data-i18n="packages.business.f1">6 pagina's + blog</span>
-              </li>
-              <li class="flex items-start gap-3 text-sm text-ink/80">
-                <i data-lucide="check" class="w-4.5 h-4.5 mt-0.5 text-accent flex-shrink-0"></i>
-                <span>Google Analytics</span>
-              </li>
-              <li class="flex items-start gap-3 text-sm text-ink/80">
-                <i data-lucide="check" class="w-4.5 h-4.5 mt-0.5 text-accent flex-shrink-0"></i>
-                <span data-i18n="packages.business.f3">SEO-basis</span>
-              </li>
-              <li class="flex items-start gap-3 text-sm text-ink/80">
-                <i data-lucide="check" class="w-4.5 h-4.5 mt-0.5 text-accent flex-shrink-0"></i>
-                <span data-i18n="packages.business.f4">Live in 7 dagen</span>
-              </li>
-            </ul>
-            <a
-              href="mailto:support@nuxio.nl?subject=Offerte%20-%20Business%20pakket"
-              class="mt-8 block w-full text-center bg-accent text-white text-sm font-semibold px-5 py-3 rounded-lg btn-primary cursor-pointer"
-              data-i18n="packages.cta"
-            >
-              Kies dit pakket
-            </a>
-          </div>
-
-          <!-- PRO -->
-          <div
-            class="price-card bg-white border-2 border-ink/10 rounded-2xl p-7 flex flex-col"
-          >
-            <span
-              class="text-sm font-semibold text-muted uppercase tracking-wider"
-              data-i18n="packages.pro.label"
-            >Pro</span>
-            <div class="mt-3 flex items-baseline gap-1">
-              <span class="font-display font-extrabold text-4xl text-ink"
-                >€1.399</span
-              >
-            </div>
-            <ul class="mt-6 space-y-3 flex-1">
-              <li class="flex items-start gap-3 text-sm text-ink/80">
-                <i data-lucide="check" class="w-4.5 h-4.5 mt-0.5 text-accent flex-shrink-0"></i>
-                <span data-i18n="packages.pro.f1">Alles van Business</span>
-              </li>
-              <li class="flex items-start gap-3 text-sm text-ink/80">
-                <i data-lucide="check" class="w-4.5 h-4.5 mt-0.5 text-accent flex-shrink-0"></i>
-                <span data-i18n="packages.pro.f2">Boekingssysteem of webshop (max 20 producten)</span>
-              </li>
-              <li class="flex items-start gap-3 text-sm text-ink/80">
-                <i data-lucide="check" class="w-4.5 h-4.5 mt-0.5 text-accent flex-shrink-0"></i>
-                <span data-i18n="packages.pro.f3">Geavanceerde functionaliteit</span>
-              </li>
-              <li class="flex items-start gap-3 text-sm text-ink/80">
-                <i data-lucide="check" class="w-4.5 h-4.5 mt-0.5 text-accent flex-shrink-0"></i>
-                <span data-i18n="packages.pro.f4">Prioriteit support</span>
-              </li>
-            </ul>
-            <a
-              href="mailto:support@nuxio.nl?subject=Offerte%20-%20Pro%20pakket"
-              class="mt-8 block w-full text-center border-2 border-ink/15 text-ink text-sm font-semibold px-5 py-3 rounded-lg btn-secondary cursor-pointer"
-              data-i18n="packages.cta"
-            >
-              Kies dit pakket
-            </a>
-          </div>
-
-          <!-- ONDERHOUD (Add-on) -->
-          <div
-            class="price-card bg-ink/[0.03] border-2 border-ink/10 border-dashed rounded-2xl p-7 flex flex-col"
-          >
-            <span
-              class="text-sm font-semibold text-muted uppercase tracking-wider"
-              data-i18n="packages.maintenance.label"
-            >Onderhoud</span>
-            <div class="mt-3 flex items-baseline gap-1">
-              <span class="font-display font-extrabold text-4xl text-ink"
-                >€49</span
-              >
-              <span class="text-muted text-sm font-medium" data-i18n="packages.maintenance.period">/maand</span>
-            </div>
-            <p class="mt-2 text-xs text-muted" data-i18n="packages.maintenance.sub">Add-on bij elk pakket</p>
-            <ul class="mt-6 space-y-3 flex-1">
-              <li class="flex items-start gap-3 text-sm text-ink/80">
-                <i data-lucide="check" class="w-4.5 h-4.5 mt-0.5 text-accent flex-shrink-0"></i>
-                <span data-i18n="packages.maintenance.f1">Updates</span>
-              </li>
-              <li class="flex items-start gap-3 text-sm text-ink/80">
-                <i data-lucide="check" class="w-4.5 h-4.5 mt-0.5 text-accent flex-shrink-0"></i>
-                <span data-i18n="packages.maintenance.f2">Hosting</span>
-              </li>
-              <li class="flex items-start gap-3 text-sm text-ink/80">
-                <i data-lucide="check" class="w-4.5 h-4.5 mt-0.5 text-accent flex-shrink-0"></i>
-                <span data-i18n="packages.maintenance.f3">Backups</span>
-              </li>
-              <li class="flex items-start gap-3 text-sm text-ink/80">
-                <i data-lucide="check" class="w-4.5 h-4.5 mt-0.5 text-accent flex-shrink-0"></i>
-                <span data-i18n="packages.maintenance.f4">Domein inbegrepen</span>
-              </li>
-            </ul>
-            <a
-              href="mailto:support@nuxio.nl?subject=Onderhoud%20aanvragen"
-              class="mt-8 block w-full text-center border-2 border-ink/15 text-ink text-sm font-semibold px-5 py-3 rounded-lg btn-secondary cursor-pointer"
-              data-i18n="packages.maintenance.cta"
-            >
-              Voeg toe aan pakket
-            </a>
           </div>
         </div>
-
-        <p
-          class="reveal reveal-delay-2 mt-10 text-center text-sm text-muted max-w-2xl mx-auto leading-relaxed"
-          data-i18n="packages.note"
-        >
-          Betaling: 50% vooraf, 50% bij oplevering. Zonder onderhoudscontract
-          regel je het domein en de hosting zelf.
-        </p>
-      </div>
-    </section>
-
-    <!-- ===== CONTACT ===== -->
-    <section
-      id="contact"
-      class="py-24 lg:py-32 bg-white"
-      aria-labelledby="contact-title"
-    >
-      <div class="max-w-6xl mx-auto px-6 lg:px-8 text-center">
-        <h2
-          id="contact-title"
-          class="reveal font-display font-bold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-ink"
-          data-i18n="contact.title"
-        >
-          Klaar om te starten?
-        </h2>
-        <p
-          class="reveal reveal-delay-1 mt-4 text-lg text-muted max-w-xl mx-auto leading-relaxed"
-          data-i18n="contact.desc"
-        >
-          Stuur ons een bericht en ontvang binnen een werkdag een offerte op
-          maat.
-        </p>
-
-        <form
-          id="contact-form"
-          class="reveal reveal-delay-2 mt-12 max-w-xl mx-auto text-left"
-          action="https://api.web3forms.com/submit"
-          method="POST"
-        >
-          <!-- TODO: Vul je Web3Forms access key in — aanvragen op https://web3forms.com -->
-          <input type="hidden" name="access_key" value="08f64456-5c84-4c5e-b580-6853cf06552b" />
-          <input
-            type="hidden"
-            name="subject"
-            value="Nieuw contactformulier via nuxio.nl"
-          />
-          <input type="hidden" name="from_name" value="Nuxio Website" />
-          <input type="hidden" name="redirect" value="#contact?submitted=true" />
-          <!-- Honeypot -->
-          <input
-            type="checkbox"
-            name="botcheck"
-            class="hidden"
-            style="display: none"
-            tabindex="-1"
-            autocomplete="off"
-          />
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            <div>
-              <label
-                for="name"
-                class="block text-sm font-semibold text-ink mb-1.5"
-                data-i18n="contact.name"
-              >Naam</label>
-              <input
-                type="text"
-                id="name"
-                name="name"
-                required
-                data-i18n-placeholder="contact.name_ph"
-                placeholder="Jouw naam"
-                class="w-full px-4 py-3 rounded-lg border-2 border-ink/15 bg-cream text-ink text-sm placeholder:text-muted/60 focus:border-accent focus:ring-0 focus:outline-none transition-colors duration-180"
-              />
-            </div>
-            <div>
-              <label
-                for="email"
-                class="block text-sm font-semibold text-ink mb-1.5"
-                data-i18n="contact.email"
-              >E-mail</label>
-              <input
-                type="email"
-                id="email"
-                name="email"
-                required
-                data-i18n-placeholder="contact.email_ph"
-                placeholder="jouw@email.nl"
-                class="w-full px-4 py-3 rounded-lg border-2 border-ink/15 bg-cream text-ink text-sm placeholder:text-muted/60 focus:border-accent focus:ring-0 focus:outline-none transition-colors duration-180"
-              />
-            </div>
-          </div>
-
-          <div class="mt-5">
-            <label
-              for="phone"
-              class="block text-sm font-semibold text-ink mb-1.5"
-            >
-              <span data-i18n="contact.phone">Telefoon</span>
-              <span class="text-muted font-normal" data-i18n="contact.phone_opt">(optioneel)</span>
-            </label>
-            <input
-              type="tel"
-              id="phone"
-              name="phone"
-              data-i18n-placeholder="contact.phone_ph"
-              placeholder="06 - 12345678"
-              class="w-full px-4 py-3 rounded-lg border-2 border-ink/15 bg-cream text-ink text-sm placeholder:text-muted/60 focus:border-accent focus:ring-0 focus:outline-none transition-colors duration-180"
-            />
-          </div>
-
-          <div class="mt-5">
-            <label
-              for="package"
-              class="block text-sm font-semibold text-ink mb-1.5"
-              data-i18n="contact.package"
-            >Welk pakket?</label>
-            <select
-              id="package"
-              name="pakket"
-              class="w-full px-4 py-3 rounded-lg border-2 border-ink/15 bg-cream text-ink text-sm focus:border-accent focus:ring-0 focus:outline-none transition-colors duration-180 appearance-none cursor-pointer"
-              style="
-                background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236B6B6B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E&quot;);
-                background-repeat: no-repeat;
-                background-position: right 12px center;
-                background-size: 16px;
-              "
-            >
-              <option value="" data-i18n="contact.pkg_placeholder">Kies een pakket...</option>
-              <option value="starter">Starter — €599</option>
-              <option value="business">Business — €899</option>
-              <option value="pro">Pro — €1.399</option>
-              <option value="onderhoud">Onderhoud — €49/maand</option>
-              <option value="anders" data-i18n="contact.pkg_unknown">Weet ik nog niet / Anders</option>
-            </select>
-          </div>
-
-          <div class="mt-5">
-            <label
-              for="message"
-              class="block text-sm font-semibold text-ink mb-1.5"
-              data-i18n="contact.message"
-            >Bericht</label>
-            <textarea
-              id="message"
-              name="message"
-              rows="4"
-              required
-              data-i18n-placeholder="contact.message_ph"
-              placeholder="Vertel ons over jouw bedrijf en wat je zoekt..."
-              class="w-full px-4 py-3 rounded-lg border-2 border-ink/15 bg-cream text-ink text-sm placeholder:text-muted/60 focus:border-accent focus:ring-0 focus:outline-none transition-colors duration-180 resize-none"
-            ></textarea>
-          </div>
-
-          <div class="mt-8">
-            <button
-              type="submit"
-              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-accent text-white text-base font-semibold px-8 py-3.5 rounded-lg btn-primary cursor-pointer"
-            >
-              <i data-lucide="send" class="w-4.5 h-4.5"></i>
-              <span data-i18n="contact.submit">Verstuur bericht</span>
-            </button>
-          </div>
-
-          <p class="mt-4 text-xs text-muted">
-            <span data-i18n="contact.or_email">Of mail direct naar</span>
-            <a
-              href="mailto:support@nuxio.nl"
-              class="underline hover:text-ink transition-colors duration-180"
-              >support@nuxio.nl</a
-            >.
-          </p>
-        </form>
-      </div>
-    </section>
+      </section>
+    </main>
 
     <!-- ===== FOOTER ===== -->
-    <footer class="border-t border-ink/10 py-12 lg:py-16" role="contentinfo">
-      <div class="max-w-6xl mx-auto px-6 lg:px-8">
-        <div
-          class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8"
-        >
+    <footer>
+      <div class="wrap">
+        <div class="foot-top">
           <div>
-            <a
-              href="#"
-              class="font-display font-extrabold text-2xl tracking-tight text-ink cursor-pointer"
-              aria-label="Nuxio home"
-            >
-              Nuxio
+            <a href="#top" class="logo" aria-label="Nuxio home">
+              <svg data-mark viewBox="110 180 590 415" aria-hidden="true"></svg>
+              <span>Nuxio</span>
             </a>
-            <p class="mt-2 text-sm text-muted" data-i18n="footer.slogan">
-              Jouw website. Klaar in 5 dagen.
-            </p>
-            <p class="mt-1 text-xs text-muted" data-i18n="footer.prices">
-              Alle prijzen zijn exclusief btw.
-            </p>
-            <p class="mt-1 text-xs text-muted" data-i18n="footer.kvk">
-              KvK-nummer: 42247433
-            </p>
+            <p data-i18n="foot.tag">Websites op maat voor lokale ondernemers. Steen voor steen gebouwd.</p>
+            <p class="foot-kvk" data-i18n="foot.kvk">KvK-nummer: 42247433</p>
           </div>
-
-          <div
-            class="flex flex-col sm:flex-row items-start sm:items-center gap-6"
-          >
-            <nav aria-label="Footer navigatie" class="flex gap-6">
-              <a
-                href="#pakketten"
-                class="text-sm text-muted hover:text-ink transition-colors duration-180 cursor-pointer"
-                data-i18n="nav.packages"
-              >Pakketten</a>
-              <a
-                href="#contact"
-                class="text-sm text-muted hover:text-ink transition-colors duration-180 cursor-pointer"
-                data-i18n="nav.contact"
-              >Contact</a>
-            </nav>
-            <a
-              href="mailto:support@nuxio.nl"
-              class="text-sm text-muted hover:text-ink transition-colors duration-180 flex items-center gap-1.5 cursor-pointer"
-            >
-              <i data-lucide="mail" class="w-4 h-4"></i>
-              support@nuxio.nl
-            </a>
+          <div class="foot-cols">
+            <div>
+              <h4 data-i18n="foot.site">Site</h4>
+              <a href="#werkwijze" data-i18n="nav.process">Werkwijze</a>
+              <a href="#bouwstenen" data-i18n="nav.build">Bouwstenen</a>
+              <a href="#max" data-i18n="nav.max">Over Max</a>
+              <a href="#contact" data-i18n="nav.contact">Contact</a>
+            </div>
+            <div>
+              <h4 data-i18n="foot.follow">Volg Nuxio</h4>
+              <a href="https://www.instagram.com/nuxio.nl/" target="_blank" rel="noopener">Instagram</a>
+              <a href="https://www.facebook.com/profile.php?id=61597416925584" target="_blank" rel="noopener">Facebook</a>
+              <a href="mailto:support@nuxio.nl">support@nuxio.nl</a>
+            </div>
           </div>
         </div>
-
-        <div class="mt-10 pt-6 border-t border-ink/10">
-          <p class="text-xs text-muted">&copy; 2026 Nuxio | Max Paardekam · <button type="button" class="ck-link" data-cookie-settings>Cookie-instellingen</button></p>
+        <div class="foot-bottom">
+          <span>&copy; 2026 Nuxio | Max Paardekam</span>
+          <button type="button" class="ck-link" data-cookie-settings>Cookie-instellingen</button>
         </div>
       </div>
     </footer>
 
-    <!-- ===== SCRIPTS ===== -->
     <script>
-      // ===== TRANSLATIONS =====
-      const translations = {
+      /* ================= TRANSLATIONS ================= */
+      const T = {
         nl: {
-          // Nav
-          "nav.packages": "Pakketten",
-          "nav.forwhom": "Voor wie",
-          "nav.process": "Werkwijze",
-          "nav.contact": "Contact",
-          "nav.cta": "Vraag een offerte aan",
-
-          // Hero
-          "hero.headline": "Jouw website.<br>Klaar in 5\u00a0dagen.",
-          "hero.sub": "Professionele websites voor lokale ondernemers vanaf\u00a0\u20ac599. Geen gedoe, gewoon live.",
-          "hero.cta1": "Bekijk pakketten",
-          "hero.cta2": "Neem contact op",
-
-          // Voor wie
-          "forwhom.title": "Wij bouwen voor lokale ondernemers zoals:",
-          "forwhom.pills": [
-            "Restaurants & caf\u00e9s",
-            "Kappers & beauty",
-            "Sportclubs",
-            "Fysiotherapeuten",
-            "Tandartsen",
-            "Lokale winkels",
-            "Coaches",
-            "Schoonheidsspecialisten"
+          "nav.process": "Werkwijze", "nav.build": "Bouwstenen", "nav.max": "Over Max", "nav.contact": "Contact",
+          cta: "Plan een gesprek",
+          "hero.title": 'Jouw website.<br><span class="g">Steen voor steen</span> op\u00a0maat.',
+          "hero.lead": "Nuxio bouwt websites voor lokale ondernemers, vanaf nul en in de stijl van jouw zaak. Je spreekt direct met Max, de bouwer zelf.",
+          "hero.cta2": "Zo werkt het",
+          "hero.note": "Offerte op maat binnen een werkdag. Een compacte site staat binnen 5 dagen live.",
+          "price.kicker": "Over prijzen",
+          "price.title": 'Geen <span class="strike">prijslijst.</span><br>Wel een eerlijke prijs.',
+          "price.p1": "Een kapper heeft iets anders nodig dan een fysio met een boekingssysteem. Daarom hangt hier geen prijskaartje aan een pakket.",
+          "price.p2": "Eerst praten we. Dan weet ik wat jij nodig hebt, en krijg je een offerte die precies bij jouw site past.",
+          "price.f1": "Prijs na het gesprek", "price.f1s": "niet vooraf gegokt",
+          "price.f2": "Offerte binnen een werkdag", "price.f2s": "helder op papier",
+          "price.f3": "Betalen in twee delen", "price.f3s": "50% vooraf, 50% bij oplevering",
+          "process.kicker": "Werkwijze",
+          "process.title": "Zo wordt jouw site gebouwd",
+          "process.s1t": "We praten",
+          "process.s1d": "Jij vertelt over je zaak, je klanten en wat je website moet doen. Ik luister, stel vragen en denk mee. Nog niets vastgelegd, nog niets betaald.",
+          "process.s2t": "Je krijgt een offerte",
+          "process.s2d": "Binnen een werkdag: wat ik bouw, wanneer het live staat en wat het kost. Jij beslist. Ga je akkoord, dan betaal je 50% vooraf en de rest bij oplevering.",
+          "process.s3t": "Ik bouw",
+          "process.s3d": "Je site wordt vanaf nul ontworpen en gebouwd, in de stijl van jouw zaak. Mobielvriendelijk en met een contactformulier dat gewoon werkt.",
+          "process.s4t": "Je gaat live",
+          "process.s4d": "Een compacte site staat binnen 5 dagen live. Met een blog, boekingssysteem of webshop duurt het wat langer; die planning staat in je offerte. Daarna kan ik het onderhoud regelen.",
+          "build.kicker": "Bouwstenen",
+          "build.title": "Waar bouwen we jouw site van?",
+          "build.lead": "Tik aan wat je nodig hebt. Je lijstje gaat mee naar het gesprek, zodat we meteen weten waar we het over hebben.",
+          "build.pile": "Jouw site",
+          "build.fine": "Geen verplichting. De prijs volgt na het gesprek.",
+          "build.always": "altijd",
+          "build.count": (n) => n === 0 ? "Nog niets extra gekozen" : n + (n === 1 ? " bouwsteen gekozen" : " bouwstenen gekozen"),
+          stones: [
+            ["ontwerp", "Eigen ontwerp", true],
+            ["mobiel", "Mobielvriendelijk", true],
+            ["paginas", "Pagina's naar wens"],
+            ["contact", "Contactformulier"],
+            ["blog", "Blog"],
+            ["seo", "SEO-basis"],
+            ["analytics", "Google Analytics"],
+            ["boeking", "Boekingssysteem"],
+            ["webshop", "Webshop"],
+            ["onderhoud", "Onderhoud en hosting"]
           ],
-          "forwhom.support": "Geen website? Verouderd design? Wij lossen het op.",
-
-          // Werkwijze
-          "process.title": "Hoe het werkt",
-          "process.step1.title": "Gesprek",
-          "process.step1.desc": "Wij luisteren naar jouw wensen en doelen.",
-          "process.step2.title": "Bouwen",
-          "process.step2.desc": "Max bouwt jouw website op ons bewezen template.",
-          "process.step3.title": "Live in 5 dagen",
-          "process.step3.desc": "Jij krijgt een professionele website, klaar voor gebruik.",
-
-          // Pakketten
-          "packages.title": "Kies jouw pakket",
-          "packages.popular": "Meest gekozen",
-          "packages.cta": "Kies dit pakket",
-          "packages.note": "Betaling: 50% vooraf, 50% bij oplevering. Zonder onderhoudscontract regel je het domein en de hosting zelf.",
-          "packages.starter.label": "Starter",
-          "packages.starter.f1": "4 pagina\u2019s",
-          "packages.starter.f2": "Mobiel-vriendelijk",
-          "packages.starter.f3": "Contactformulier",
-          "packages.starter.f4": "Live in 5 dagen",
-          "packages.business.label": "Business",
-          "packages.business.f1": "6 pagina\u2019s + blog",
-          "packages.business.f3": "SEO-basis",
-          "packages.business.f4": "Live in 7 dagen",
-          "packages.pro.label": "Pro",
-          "packages.pro.f1": "Alles van Business",
-          "packages.pro.f2": "Boekingssysteem of webshop (max 20 producten)",
-          "packages.pro.f3": "Geavanceerde functionaliteit",
-          "packages.pro.f4": "Prioriteit support",
-          "packages.maintenance.label": "Onderhoud",
-          "packages.maintenance.period": "/maand",
-          "packages.maintenance.sub": "Add-on bij elk pakket",
-          "packages.maintenance.f1": "Updates",
-          "packages.maintenance.f2": "Hosting",
-          "packages.maintenance.f3": "Backups",
-          "packages.maintenance.f4": "Domein inbegrepen",
-          "packages.maintenance.cta": "Voeg toe aan pakket",
-
-          // Contact
-          "contact.title": "Klaar om te starten?",
-          "contact.desc": "Stuur ons een bericht en ontvang binnen een werkdag een offerte op maat.",
-          "contact.name": "Naam",
-          "contact.name_ph": "Jouw naam",
-          "contact.email": "E-mail",
-          "contact.email_ph": "jouw@email.nl",
-          "contact.phone": "Telefoon",
-          "contact.phone_opt": "(optioneel)",
-          "contact.phone_ph": "06 - 12345678",
-          "contact.package": "Welk pakket?",
-          "contact.pkg_placeholder": "Kies een pakket...",
-          "contact.pkg_unknown": "Weet ik nog niet / Anders",
-          "contact.message": "Bericht",
-          "contact.message_ph": "Vertel ons over jouw bedrijf en wat je zoekt...",
-          "contact.submit": "Verstuur bericht",
-          "contact.or_email": "Of mail direct naar",
-
-          // Footer
-          "footer.slogan": "Jouw website. Klaar in 5 dagen.",
-          "footer.prices": "Alle prijzen zijn exclusief btw.",
-          "footer.kvk": "KvK-nummer: 42247433"
+          "whom.kicker": "Voor wie",
+          "whom.title": "Voor de zaak om de hoek.",
+          whom: ["Restaurants & caf\u00e9s", "kappers & beauty", "sportclubs", "fysiotherapeuten", "tandartsen", "lokale winkels", "coaches", "schoonheidsspecialisten"],
+          whomAnd: "en",
+          "whom.foot": "Nog geen website, of een die aan vervanging toe is? Daar begin ik graag mee.",
+          "max.kicker": "Over Nuxio",
+          "max.title": "Je praat met de bouwer.",
+          "max.p1": "Nuxio is van <strong>Max Paardekam</strong>, web developer uit Rotterdam. Naast Nuxio studeert hij Creative Software Development aan het Grafisch Lyceum Rotterdam.",
+          "max.p2": "Geen accountmanager, geen ticketsysteem. Je belt, mailt en bespreekt alles met de persoon die jouw site bouwt.",
+          "contact.kicker": "Contact",
+          "contact.title": "Vertel over je zaak.",
+          "contact.lead": "Laat weten wat je zoekt. Binnen een werkdag hoor je van me, en na ons gesprek krijg je een offerte op maat.",
+          "contact.mail": "Liever mailen?",
+          "f.name": "Naam", "f.name_ph": "Jouw naam", "f.email": "E-mail", "f.email_ph": "jouw@email.nl",
+          "f.phone": "Telefoon", "f.opt": "(optioneel)", "f.what": "Wat zoek je?",
+          "f.o1": "Een nieuwe website", "f.o2": "Mijn huidige site vernieuwen", "f.o3": "Webshop of boekingssysteem",
+          "f.o4": "Alleen onderhoud", "f.o5": "Weet ik nog niet",
+          "f.chosen": "Jouw bouwstenen",
+          "f.msg": "Over je zaak", "f.msg_ph": "Wat voor zaak heb je, en wat moet je website voor je doen?",
+          "f.send": "Verstuur", "f.sending": "Versturen...", "f.error": "Dat ging mis. Mail gerust naar support@nuxio.nl.",
+          "f.done_t": "Bericht ontvangen.", "f.done_p": "Bedankt! Binnen een werkdag neem ik contact met je op.",
+          "foot.tag": "Websites op maat voor lokale ondernemers. Steen voor steen gebouwd.",
+          "foot.kvk": "KvK-nummer: 42247433",
+          "foot.site": "Site", "foot.follow": "Volg Nuxio", "foot.made": "Gebouwd door Nuxio",
+          title: "Nuxio: Websites op maat voor lokale ondernemers"
         },
-
         en: {
-          // Nav
-          "nav.packages": "Packages",
-          "nav.forwhom": "Who we serve",
-          "nav.process": "Process",
-          "nav.contact": "Contact",
-          "nav.cta": "Request a quote",
-
-          // Hero
-          "hero.headline": "Your website.<br>Ready in 5\u00a0days.",
-          "hero.sub": "Professional websites for local entrepreneurs, starting at\u00a0\u20ac599. No hassle, just live.",
-          "hero.cta1": "View packages",
-          "hero.cta2": "Get in touch",
-
-          // Voor wie
-          "forwhom.title": "We build for local entrepreneurs like:",
-          "forwhom.pills": [
-            "Restaurants & caf\u00e9s",
-            "Barbers & beauty",
-            "Sports clubs",
-            "Physiotherapists",
-            "Dentists",
-            "Local shops",
-            "Coaches",
-            "Beauty specialists"
+          "nav.process": "Process", "nav.build": "Building blocks", "nav.max": "About Max", "nav.contact": "Contact",
+          cta: "Book a call",
+          "hero.title": 'Your website.<br><span class="g">Brick by brick</span>, made to\u00a0measure.',
+          "hero.lead": "Nuxio builds websites for local businesses, from scratch and in the style of your business. You talk directly to Max, the builder himself.",
+          "hero.cta2": "How it works",
+          "hero.note": "A tailored quote within one business day. A compact site goes live within 5 days.",
+          "price.kicker": "About pricing",
+          "price.title": 'No <span class="strike">price list.</span><br>Just a fair price.',
+          "price.p1": "A barber needs something different from a physio with a booking system. That is why there is no price tag on a package here.",
+          "price.p2": "First we talk. Then I know what you need, and you get a quote that fits your site exactly.",
+          "price.f1": "Price after we talk", "price.f1s": "no guessing upfront",
+          "price.f2": "Quote within one business day", "price.f2s": "clear and on paper",
+          "price.f3": "Pay in two parts", "price.f3s": "50% upfront, 50% on delivery",
+          "process.kicker": "Process",
+          "process.title": "How your site gets built",
+          "process.s1t": "We talk",
+          "process.s1d": "You tell me about your business, your customers and what your website needs to do. I listen, ask questions and think along. Nothing fixed, nothing paid.",
+          "process.s2t": "You get a quote",
+          "process.s2d": "Within one business day: what I will build, when it goes live and what it costs. You decide. If you agree, you pay 50% upfront and the rest on delivery.",
+          "process.s3t": "I build",
+          "process.s3d": "Your site is designed and built from scratch, in the style of your business. Mobile-friendly, with a contact form that simply works.",
+          "process.s4t": "You go live",
+          "process.s4d": "A compact site goes live within 5 days. With a blog, booking system or webshop it takes a bit longer; that planning is in your quote. After that I can take care of maintenance.",
+          "build.kicker": "Building blocks",
+          "build.title": "What should your site be built from?",
+          "build.lead": "Tap what you need. Your list comes with you to our call, so we know right away what we are talking about.",
+          "build.pile": "Your site",
+          "build.fine": "No obligation. The price follows after our call.",
+          "build.always": "always",
+          "build.count": (n) => n === 0 ? "No extras picked yet" : n + (n === 1 ? " block picked" : " blocks picked"),
+          stones: [
+            ["ontwerp", "Custom design", true],
+            ["mobiel", "Mobile-friendly", true],
+            ["paginas", "Pages you need"],
+            ["contact", "Contact form"],
+            ["blog", "Blog"],
+            ["seo", "Basic SEO"],
+            ["analytics", "Google Analytics"],
+            ["boeking", "Booking system"],
+            ["webshop", "Webshop"],
+            ["onderhoud", "Maintenance and hosting"]
           ],
-          "forwhom.support": "No website? Outdated design? We\u2019ll fix it.",
-
-          // Werkwijze
-          "process.title": "How it works",
-          "process.step1.title": "Consultation",
-          "process.step1.desc": "We listen to your wishes and goals.",
-          "process.step2.title": "Building",
-          "process.step2.desc": "Max builds your website on our proven template.",
-          "process.step3.title": "Live in 5 days",
-          "process.step3.desc": "You get a professional website, ready to use.",
-
-          // Pakketten
-          "packages.title": "Choose your package",
-          "packages.popular": "Most popular",
-          "packages.cta": "Choose this package",
-          "packages.note": "Payment: 50% upfront, 50% on delivery. Without a maintenance plan, you arrange domain and hosting yourself.",
-          "packages.starter.label": "Starter",
-          "packages.starter.f1": "4 pages",
-          "packages.starter.f2": "Mobile-friendly",
-          "packages.starter.f3": "Contact form",
-          "packages.starter.f4": "Live in 5 days",
-          "packages.business.label": "Business",
-          "packages.business.f1": "6 pages + blog",
-          "packages.business.f3": "Basic SEO",
-          "packages.business.f4": "Live in 7 days",
-          "packages.pro.label": "Pro",
-          "packages.pro.f1": "Everything in Business",
-          "packages.pro.f2": "Booking system or webshop (max 20 products)",
-          "packages.pro.f3": "Advanced functionality",
-          "packages.pro.f4": "Priority support",
-          "packages.maintenance.label": "Maintenance",
-          "packages.maintenance.period": "/month",
-          "packages.maintenance.sub": "Add-on with any package",
-          "packages.maintenance.f1": "Updates",
-          "packages.maintenance.f2": "Hosting",
-          "packages.maintenance.f3": "Backups",
-          "packages.maintenance.f4": "Domain included",
-          "packages.maintenance.cta": "Add to package",
-
-          // Contact
-          "contact.title": "Ready to get started?",
-          "contact.desc": "Send us a message and receive a custom quote within one business day.",
-          "contact.name": "Name",
-          "contact.name_ph": "Your name",
-          "contact.email": "Email",
-          "contact.email_ph": "you@email.com",
-          "contact.phone": "Phone",
-          "contact.phone_opt": "(optional)",
-          "contact.phone_ph": "06 - 12345678",
-          "contact.package": "Which package?",
-          "contact.pkg_placeholder": "Choose a package...",
-          "contact.pkg_unknown": "Not sure yet / Other",
-          "contact.message": "Message",
-          "contact.message_ph": "Tell us about your business and what you\u2019re looking for...",
-          "contact.submit": "Send message",
-          "contact.or_email": "Or email us directly at",
-
-          // Footer
-          "footer.slogan": "Your website. Ready in 5 days.",
-          "footer.prices": "All prices exclude VAT.",
-          "footer.kvk": "Chamber of Commerce no.: 42247433"
+          "whom.kicker": "Who it is for",
+          "whom.title": "For the business around the corner.",
+          whom: ["Restaurants & caf\u00e9s", "barbers & beauty", "sports clubs", "physiotherapists", "dentists", "local shops", "coaches", "beauty specialists"],
+          whomAnd: "and",
+          "whom.foot": "No website yet, or one that is due for replacement? That is exactly where I like to start.",
+          "max.kicker": "About Nuxio",
+          "max.title": "You talk to the builder.",
+          "max.p1": "Nuxio is run by <strong>Max Paardekam</strong>, a web developer from Rotterdam. Next to Nuxio he studies Creative Software Development at Grafisch Lyceum Rotterdam.",
+          "max.p2": "No account manager, no ticket system. You call, email and discuss everything with the person who builds your site.",
+          "contact.kicker": "Contact",
+          "contact.title": "Tell me about your business.",
+          "contact.lead": "Let me know what you are looking for. You will hear from me within one business day, and after our call you get a tailored quote.",
+          "contact.mail": "Prefer email?",
+          "f.name": "Name", "f.name_ph": "Your name", "f.email": "Email", "f.email_ph": "you@email.com",
+          "f.phone": "Phone", "f.opt": "(optional)", "f.what": "What are you looking for?",
+          "f.o1": "A new website", "f.o2": "Renew my current site", "f.o3": "Webshop or booking system",
+          "f.o4": "Maintenance only", "f.o5": "Not sure yet",
+          "f.chosen": "Your building blocks",
+          "f.msg": "About your business", "f.msg_ph": "What kind of business do you run, and what should your website do for you?",
+          "f.send": "Send", "f.sending": "Sending...", "f.error": "Something went wrong. Feel free to email support@nuxio.nl.",
+          "f.done_t": "Message received.", "f.done_p": "Thanks! I will get back to you within one business day.",
+          "foot.tag": "Custom websites for local businesses. Built brick by brick.",
+          "foot.kvk": "Chamber of Commerce no.: 42247433",
+          "foot.site": "Site", "foot.follow": "Follow Nuxio", "foot.made": "Built by Nuxio",
+          title: "Nuxio: Custom websites for local businesses"
         }
       };
 
-      // ===== LANGUAGE SWITCHER =====
-      let currentLang = localStorage.getItem("nuxio-lang") || "nl";
+      let lang = localStorage.getItem("nuxio-lang") || "nl";
+      if (!T[lang]) lang = "nl";
+      const picked = new Set();
+      const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-      function setLanguage(lang) {
-        currentLang = lang;
-        localStorage.setItem("nuxio-lang", lang);
-        document.documentElement.lang = lang;
-
-        const t = translations[lang];
-
-        // Update text content for data-i18n elements
-        document.querySelectorAll("[data-i18n]").forEach((el) => {
-          const key = el.getAttribute("data-i18n");
-          if (t[key] !== undefined) {
-            el.textContent = t[key];
-          }
-        });
-
-        // Update innerHTML for elements with HTML content (hero headline)
-        document.querySelectorAll("[data-i18n-html]").forEach((el) => {
-          const key = el.getAttribute("data-i18n-html");
-          if (t[key] !== undefined) {
-            el.innerHTML = t[key];
-          }
-        });
-
-        // Update placeholders
-        document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
-          const key = el.getAttribute("data-i18n-placeholder");
-          if (t[key] !== undefined) {
-            el.placeholder = t[key];
-          }
-        });
-
-        // Update pill tags
-        const pillContainer = document.getElementById("pill-tags");
-        if (pillContainer && t["forwhom.pills"]) {
-          pillContainer.innerHTML = t["forwhom.pills"]
-            .map(
-              (pill) =>
-                `<span class="pill-tag inline-flex items-center gap-2 px-5 py-2.5 rounded-full border-2 border-ink/15 text-sm font-semibold text-ink bg-transparent cursor-pointer">${pill}</span>`
-            )
-            .join("");
+      /* ================= BEVELED BRICK GEOMETRY =================
+         Elke steen = convexe veelhoek met een afgeschuinde rand, net als de platen in het logo.
+         Facetkleur volgt de hoek t.o.v. licht van linksboven. */
+      const SVGNS = "http://www.w3.org/2000/svg";
+      const LIGHT = norm(-0.55, -0.83);
+      function norm(x, y) { const l = Math.hypot(x, y) || 1; return [x / l, y / l]; }
+      function hex(h) { return [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)); }
+      function mix(a, b, t) { return "rgb(" + a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(",") + ")"; }
+      function shade(face, t) {
+        const f = hex(face);
+        return t >= 0 ? mix(f, [255, 255, 255], t * 0.3) : mix(f, [0, 0, 0], -t * 0.42);
+      }
+      function inset(pts, d) {
+        const n = pts.length, lines = [];
+        for (let i = 0; i < n; i++) {
+          const a = pts[i], b = pts[(i + 1) % n];
+          const [nx, ny] = norm(-(b[1] - a[1]), b[0] - a[0]); // naar binnen (met de klok mee, y omlaag)
+          lines.push([[a[0] + nx * d, a[1] + ny * d], [b[0] - a[0], b[1] - a[1]], [-nx, -ny]]);
         }
-
-        // Update lang toggle buttons
-        document.querySelectorAll("[data-lang]").forEach((btn) => {
-          btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
-        });
-
-        // Update page title
-        if (lang === "en") {
-          document.title = "Nuxio: Professional websites for local businesses";
-        } else {
-          document.title = "Nuxio: Professionele websites voor lokale MKB\u2019s";
+        const inner = [];
+        for (let i = 0; i < n; i++) {
+          const [p, r] = lines[(i - 1 + n) % n], [q, s] = lines[i];
+          const den = r[0] * s[1] - r[1] * s[0];
+          const t = ((q[0] - p[0]) * s[1] - (q[1] - p[1]) * s[0]) / den;
+          inner.push([p[0] + r[0] * t, p[1] + r[1] * t]);
         }
+        return { inner, normals: lines.map((l) => l[2]) };
+      }
+      function poly(points, fill) {
+        const el = document.createElementNS(SVGNS, "polygon");
+        el.setAttribute("points", points.map((p) => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" "));
+        el.setAttribute("fill", fill);
+        return el;
+      }
+      function brick(pts, d, face) {
+        const g = document.createElementNS(SVGNS, "g");
+        const v = document.createElementNS(SVGNS, "g"); // zichtbare steen (beweegt bij hover)
+        v.setAttribute("class", "bv");
+        const { inner, normals } = inset(pts, d);
+        const n = pts.length;
+        for (let i = 0; i < n; i++) {
+          const j = (i + 1) % n;
+          const t = normals[i][0] * LIGHT[0] + normals[i][1] * LIGHT[1];
+          v.appendChild(poly([pts[i], pts[j], inner[j], inner[i]], shade(face, t)));
+        }
+        v.appendChild(poly(inner, face));
+        g.appendChild(v);
+        // vast, onzichtbaar hover-vlak: blijft staan als de steen optilt, dus geen gejitter
+        const hit = poly(pts, "transparent");
+        hit.setAttribute("class", "bh");
+        g.appendChild(hit);
+        return g;
       }
 
-      // Initialize language toggle buttons
-      document.querySelectorAll("[data-lang]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          setLanguage(btn.getAttribute("data-lang"));
+      /* ---- Logo mark (N van twee platen en een ruit) ---- */
+      const MARK = [
+        [[265, 192], [390, 192], [243, 583], [122, 583]],
+        [[400, 228], [483, 383], [428, 527], [343, 375]],
+        [[567, 192], [688, 192], [548, 583], [428, 583]]
+      ];
+      document.querySelectorAll("svg[data-mark]").forEach((svg) => {
+        const big = svg.hasAttribute("data-big");
+        MARK.forEach((pts, i) => {
+          const g = brick(pts, big ? 16 : 22, "#2A5C45");
+          if (big) { g.classList.add("b"); g.style.transitionDelay = 120 + i * 140 + "ms"; }
+          svg.appendChild(g);
         });
+        if (big) svg.classList.add("wall");
       });
 
-      // Apply saved/default language on load
-      setLanguage(currentLang);
+      /* ---- Muur bouwen ---- */
+      function hash(i) { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+      const FACES_LIGHT = ["#2A5C45", "#2D6149", "#285842", "#2F654C"];
+      const FACES_DARK = ["#3A7A5C", "#3D7F60", "#367457", "#418565"];
 
-      // ===== Initialize Lucide icons =====
-      lucide.createIcons();
-
-      // ===== Sticky navbar scroll effect =====
-      const navbar = document.getElementById("navbar");
-      window.addEventListener(
-        "scroll",
-        () => {
-          if (window.scrollY > 10) {
-            navbar.classList.add("scrolled");
-          } else {
-            navbar.classList.remove("scrolled");
+      function buildWall(svg, opts) {
+        const W = svg.clientWidth, H = svg.clientHeight;
+        if (!W || !H) return [];
+        svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+        svg.textContent = "";
+        const bw = opts.bw, gap = opts.gap;
+        const rows = opts.rows || Math.ceil(H / (opts.bh + gap)) + 1;
+        const rowH = opts.rows ? (H - gap * (rows - 1)) / rows : opts.bh;
+        const slant = rowH * 0.42;
+        const list = [];
+        for (let r = 0; r < rows; r++) {
+          const y = H - (r + 1) * rowH - r * gap;
+          const shift = r * (slant + gap * 0.42) + (r % 2 ? (bw + gap) / 2 : 0);
+          const startCol = Math.floor((-shift - bw) / (bw + gap)) - 1;
+          const tooth = opts.tooth ? opts.tooth(r, rows) : -Infinity;
+          for (let c = startCol; ; c++) {
+            const x = c * (bw + gap) + shift;
+            if (x - slant > W) break;
+            if (x + bw + slant < 0) continue;
+            if (x < tooth) continue;
+            const pts = [[x + slant, y], [x + bw + slant, y], [x + bw, y + rowH], [x, y + rowH]];
+            const faces = opts.dark ? FACES_DARK : FACES_LIGHT;
+            const g = brick(pts, opts.bevel, faces[Math.floor(hash(r * 1000 + c) * faces.length)]);
+            g.classList.add("b");
+            g.dataset.r = r;
+            g.dataset.x = x;
+            svg.appendChild(g);
+            list.push(g);
           }
-        },
-        { passive: true }
-      );
+        }
+        return list;
+      }
 
-      // ===== Mobile menu toggle =====
-      const menuToggle = document.getElementById("menu-toggle");
-      const mobileMenu = document.getElementById("mobile-menu");
-      let menuOpen = false;
-
-      menuToggle.addEventListener("click", () => {
-        menuOpen = !menuOpen;
-        mobileMenu.classList.toggle("hidden", !menuOpen);
-        menuToggle.setAttribute("aria-expanded", menuOpen.toString());
-      });
-
-      // Close mobile menu on link click
-      mobileMenu.querySelectorAll("a").forEach((link) => {
-        link.addEventListener("click", () => {
-          menuOpen = false;
-          mobileMenu.classList.add("hidden");
-          menuToggle.setAttribute("aria-expanded", "false");
+      /* Hero: muur met tanding aan de linkerkant (alsof hij nog gemetseld wordt) */
+      const heroWall = document.getElementById("heroWall");
+      function drawHero() {
+        const mobile = innerWidth <= 900;
+        const W = heroWall.clientWidth;
+        const topTooth = [0.42, 0.26, 0.34, 0.14, 0.22, 0.06, 0.16, 0.02, 0.1, 0.0, 0.05, 0.0];
+        const bricks = buildWall(heroWall, {
+          bw: mobile ? 84 : 132, bh: mobile ? 34 : 50, gap: mobile ? 6 : 8, bevel: mobile ? 5 : 7,
+          tooth: mobile
+            ? (r) => W * [0.0, 0.14, 0.05, 0.24, 0.1, 0.32][r % 6]
+            : (r, rows) => { const k = rows - 1 - r; return W * (k < topTooth.length ? topTooth[k] : 0) + (r % 2 ? 0 : 24); }
         });
-      });
-
-      // ===== Hero entrance animation =====
-      const prefersReducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-      ).matches;
-
-      if (!prefersReducedMotion) {
-        const heroItems = document.querySelectorAll(".hero-item");
-        heroItems.forEach((item, i) => {
-          setTimeout(() => {
-            item.classList.add("show");
-          }, 200 + i * 150);
-        });
-      } else {
-        document.querySelectorAll(".hero-item").forEach((item) => {
-          item.classList.add("show");
+        heroWall.classList.remove("laid", "settled");
+        bricks.forEach((g) => {
+          const r = +g.dataset.r, x = +g.dataset.x;
+          g.style.transitionDelay = (reduce ? 0 : r * 70 + (W - x) * 0.25) + "ms";
         });
       }
 
-      // ===== Scroll-triggered reveal animations =====
-      const revealElements = document.querySelectorAll(".reveal");
+      /* Werkwijze: muur die met scroll laag voor laag groeit */
+      const processWall = document.getElementById("processWall");
+      let processBricks = [];
+      let stepGroups = [];
+      const ROWS_PER_STEP = 2;
+      function drawProcess() {
+        const mobile = innerWidth <= 900;
+        const W = processWall.clientWidth;
+        processBricks = buildWall(processWall, {
+          rows: 8, bw: mobile ? 70 : 118, gap: mobile ? 5 : 8, bevel: mobile ? 4 : 6, dark: true,
+          tooth: (r) => W * [0, 0.06, 0.02, 0.1, 0.04, 0.14, 0.08, 0.2][r]
+        });
+        processBricks.sort((a, b) => (+a.dataset.r - +b.dataset.r) || (+a.dataset.x - +b.dataset.x));
+        stepGroups = [0, 1, 2, 3].map((s) => processBricks.filter((b) => Math.floor(+b.dataset.r / ROWS_PER_STEP) === s));
+        updateProcess();
+      }
 
-      if (!prefersReducedMotion) {
-        const revealObserver = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add("visible");
-                revealObserver.unobserve(entry.target);
-              }
+      const processSec = document.querySelector(".process");
+      const steps = [...document.querySelectorAll(".step")];
+      const courseBars = [...document.querySelectorAll(".course b")];
+      function updateProcess() {
+        const rect = processSec.getBoundingClientRect();
+        const total = processSec.offsetHeight - innerHeight;
+        const p = Math.min(1, Math.max(0, -rect.top / total));
+        // 4 stappen; per stap bouwt de eerste 65% en daarna blijft hij even staan
+        const seg = Math.min(3, Math.floor(p * 4));
+        const local = Math.min(1, (p * 4 - seg) / 0.65);
+        stepGroups.forEach((group, s) => {
+          const n = s < seg ? group.length : s === seg ? Math.round(local * group.length) : 0;
+          group.forEach((g, i) => g.classList.toggle("on", i < n));
+        });
+        steps.forEach((s, i) => s.classList.toggle("active", i === seg));
+        courseBars.forEach((b, i) => {
+          const v = i < seg ? 1 : i === seg ? local : 0;
+          b.style.transform = "scaleX(" + v + ")";
+        });
+      }
+
+      /* ================= BUILDER ================= */
+      const stonesEl = document.getElementById("stones");
+      const pileWall = document.getElementById("pileWall");
+      let wallPrev = new Set();
+      const pileCount = document.getElementById("pileCount");
+      function renderStones() {
+        const t = T[lang];
+        stonesEl.textContent = "";
+        t.stones.forEach(([id, label, locked]) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "stone" + (locked ? " locked" : "");
+          b.setAttribute("aria-pressed", locked || picked.has(id) ? "true" : "false");
+          if (locked) b.setAttribute("aria-disabled", "true");
+          const inner = document.createElement("span");
+          inner.innerHTML = "<i class='plus' aria-hidden='true'></i>";
+          inner.appendChild(document.createTextNode(label));
+          if (locked) { const sm = document.createElement("small"); sm.textContent = t["build.always"]; inner.appendChild(sm); }
+          b.appendChild(inner);
+          b.addEventListener("click", () => {
+            if (locked) return;
+            picked.has(id) ? picked.delete(id) : picked.add(id);
+            b.setAttribute("aria-pressed", picked.has(id) ? "true" : "false");
+            renderPile(false);
+          });
+          stonesEl.appendChild(b);
+        });
+        renderPile(true);
+      }
+      // volgorde: vaste stenen eerst, daarna in de volgorde waarin de bezoeker ze aantikt
+      function pickedIds() {
+        const st = T[lang].stones;
+        return [...st.filter((x) => x[2]).map((x) => x[0]), ...picked];
+      }
+      function labelsPicked() {
+        const st = T[lang].stones;
+        return pickedIds().map((id) => st.find((x) => x[0] === id)[1]);
+      }
+      function renderWall(animate) {
+        const st = T[lang].stones;
+        const ids = pickedIds();
+        const W = pileWall.clientWidth || 320;
+        const rows = Math.ceil(st.length / 2), rowH = 42, gap = 6, slant = rowH * 0.42, shift = 18;
+        const H = rows * rowH + (rows - 1) * gap;
+        const bw = (W - slant - shift - gap) / 2;
+        pileWall.setAttribute("viewBox", "0 0 " + W + " " + H);
+        pileWall.style.height = H + "px";
+        pileWall.textContent = "";
+        for (let i = 0; i < rows * 2; i++) {
+          const r = Math.floor(i / 2), c = i % 2;
+          const y = H - (r + 1) * rowH - r * gap;
+          const x = (r % 2 ? shift : 0) + c * (bw + gap); // verspringend verband, net als een echte muur
+          const pts = [[x + slant, y], [x + bw + slant, y], [x + bw, y + rowH], [x, y + rowH]];
+          const id = ids[i];
+          if (!id) {
+            const slot = poly(pts, "none");
+            slot.setAttribute("class", "slot");
+            pileWall.appendChild(slot);
+            continue;
+          }
+          const g = brick(pts, 5, FACES_LIGHT[i % FACES_LIGHT.length]);
+          g.classList.add("wb");
+          const tx = document.createElementNS(SVGNS, "text");
+          tx.setAttribute("x", (x + slant / 2 + bw / 2).toFixed(1));
+          tx.setAttribute("y", (y + rowH / 2).toFixed(1));
+          tx.textContent = st.find((s2) => s2[0] === id)[1];
+          g.appendChild(tx);
+          pileWall.appendChild(g);
+          let fs = 13.5;
+          tx.style.fontSize = fs + "px";
+          const maxW = bw - slant - 14;
+          while (tx.getComputedTextLength() > maxW && fs > 11) { fs -= 0.5; tx.style.fontSize = fs + "px"; }
+          if (tx.getComputedTextLength() > maxW && tx.textContent.includes(" ")) {
+            // te lang voor één regel: over twee regels verdelen
+            const words = tx.textContent.split(" ");
+            const cut = Math.ceil(words.length / 2);
+            const lines = [words.slice(0, cut).join(" "), words.slice(cut).join(" ")];
+            tx.textContent = "";
+            fs = 11.5;
+            tx.style.fontSize = fs + "px";
+            lines.forEach((ln, k) => {
+              const ts = document.createElementNS(SVGNS, "tspan");
+              ts.setAttribute("x", tx.getAttribute("x"));
+              ts.setAttribute("dy", k === 0 ? "-0.55em" : "1.1em");
+              ts.textContent = ln;
+              tx.appendChild(ts);
             });
-          },
-          {
-            threshold: 0.15,
-            rootMargin: "0px 0px -40px 0px",
           }
-        );
-
-        revealElements.forEach((el) => revealObserver.observe(el));
-      } else {
-        revealElements.forEach((el) => el.classList.add("visible"));
-      }
-
-      // ===== Contact form success message =====
-      if (window.location.search.includes("submitted=true")) {
-        const form = document.getElementById("contact-form");
-        if (form) {
-          const successBanner = document.createElement("div");
-          successBanner.className =
-            "mb-6 bg-accent/10 border-2 border-accent/30 rounded-xl p-5 text-center";
-          if (currentLang === "en") {
-            successBanner.innerHTML =
-              '<p class="font-display font-bold text-lg text-accent">Message sent!</p><p class="mt-1 text-sm text-ink/70">We will contact you within one business day.</p>';
-          } else {
-            successBanner.innerHTML =
-              '<p class="font-display font-bold text-lg text-accent">Bericht verzonden!</p><p class="mt-1 text-sm text-ink/70">Wij nemen binnen een werkdag contact met je op.</p>';
+          if (animate && !reduce && !wallPrev.has(id)) {
+            g.classList.add("drop");
+            g.getBoundingClientRect();
+            setTimeout(() => g.classList.remove("drop"), 20);
           }
-          form.parentNode.insertBefore(successBanner, form);
-          history.replaceState(null, '', window.location.pathname);
         }
+        wallPrev = new Set(ids);
+      }
+      function renderPile(rebuild) {
+        renderWall(!rebuild);
+        pileCount.textContent = T[lang]["build.count"](picked.size);
+        syncForm();
+      }
+      function syncForm() {
+        const labels = labelsPicked();
+        document.getElementById("fStones").value = picked.size ? labels.join(", ") : "";
+        const chips = document.getElementById("chosenChips");
+        chips.textContent = "";
+        if (picked.size) {
+          labels.forEach((l) => {
+            const s = document.createElement("span");
+            const b = document.createElement("b");
+            b.textContent = l;
+            s.appendChild(b);
+            chips.appendChild(s);
+          });
+        }
+        document.getElementById("chosen").classList.toggle("has", picked.size > 0);
+        if (picked.has("webshop") || picked.has("boeking")) document.getElementById("fWhat").value = "Webshop of boekingssysteem";
       }
 
-      // ===== Smooth scroll for anchor links =====
-      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-        anchor.addEventListener("click", function (e) {
-          const target = document.querySelector(this.getAttribute("href"));
-          if (target) {
-            e.preventDefault();
-            target.scrollIntoView({
-              behavior: prefersReducedMotion ? "auto" : "smooth",
-            });
+      /* ================= WHO LIST ================= */
+      const whomList = document.getElementById("whomList");
+      function renderWhom() {
+        const t = T[lang];
+        const items = t.whom;
+        whomList.innerHTML = items.map((w, i) => {
+          const sep = i === items.length - 1 ? "." : i === items.length - 2 ? " <em>" + t.whomAnd + "</em> " : ", ";
+          return "<span>" + w.replace(/&/g, "&amp;") + "</span>" + sep;
+        }).join("");
+        lightWhom();
+      }
+      function lightWhom() {
+        const spans = [...whomList.querySelectorAll("span")];
+        const r = whomList.getBoundingClientRect();
+        const start = innerHeight * 0.85, end = innerHeight * 0.3;
+        const p = Math.min(1, Math.max(0, (start - r.top) / (start - end)));
+        const n = Math.round(p * spans.length);
+        spans.forEach((s, i) => s.classList.toggle("lit", reduce || i < n));
+      }
+
+      /* ================= I18N ================= */
+      function setLang(l) {
+        lang = l;
+        localStorage.setItem("nuxio-lang", l);
+        document.documentElement.lang = l;
+        const t = T[l];
+        document.querySelectorAll("[data-i18n]").forEach((el) => { const v = t[el.dataset.i18n]; if (typeof v === "string") el.textContent = v; });
+        document.querySelectorAll("[data-i18n-html]").forEach((el) => { const v = t[el.dataset.i18nHtml]; if (v) el.innerHTML = v; });
+        document.querySelectorAll("[data-i18n-ph]").forEach((el) => { const v = t[el.dataset.i18nPh]; if (v) el.placeholder = v; });
+        document.querySelectorAll("[data-lang]").forEach((b) => b.classList.toggle("active", b.dataset.lang === l));
+        document.title = t.title;
+        renderStones();
+        renderWhom();
+      }
+      document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => setLang(b.dataset.lang)));
+
+      /* ================= NAV ================= */
+      const nav = document.getElementById("nav");
+      const menuBtn = document.getElementById("menuBtn");
+      function setMenu(open) {
+        document.body.classList.toggle("menu-open", open);
+        menuBtn.setAttribute("aria-expanded", String(open));
+      }
+      menuBtn.addEventListener("click", () => setMenu(!document.body.classList.contains("menu-open")));
+      document.querySelectorAll("#mobileMenu a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+
+      document.querySelectorAll('a[href^="#"]').forEach((a) => {
+        a.addEventListener("click", (e) => {
+          const id = a.getAttribute("href");
+          const target = id === "#top" ? document.body : document.querySelector(id);
+          if (!target) return;
+          e.preventDefault();
+          // gewone secties: de inhoud (ook het grote logo bij Over Max) komt ~40px onder de navigatie.
+          // Werkwijze is een sticky blok dat zelf al onder de nav centreert: daar precies op de sectie landen.
+          let y = 0;
+          if (id !== "#top") {
+            const wrap = target.classList.contains("sec") && target.querySelector(".wrap");
+            const free = innerHeight - 72, h = wrap ? wrap.getBoundingClientRect().height : 0;
+            const gapTop = wrap && h + 80 < free ? (free - h) / 2 : 40; // past het: midden in beeld, anders 40px onder de nav
+            y = wrap ? Math.max(wrap.getBoundingClientRect().top + scrollY - 72 - gapTop, target.getBoundingClientRect().top + scrollY - 72) // nooit een strook van de vorige sectie tonen
+              : target.classList.contains("process") ? target.getBoundingClientRect().top + scrollY
+              : target.getBoundingClientRect().top + scrollY - 72;
+          }
+          scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" });
+          if (a.id === "pileCta") setTimeout(() => document.getElementById("fName").focus({ preventScroll: true }), reduce ? 0 : 800);
+        });
+      });
+
+      /* ================= SCROLL ================= */
+      let ticking = false;
+      function onScroll() {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          nav.classList.toggle("scrolled", scrollY > 8);
+          updateProcess();
+          lightWhom();
+          ticking = false;
+        });
+      }
+      addEventListener("scroll", onScroll, { passive: true });
+
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("in");
+            if (e.target.classList.contains("max-mark")) e.target.querySelector("svg").classList.add("laid");
+          } else if (e.boundingClientRect.top > 0) {
+            // weer onder het scherm: terugdraaien, zodat hij opnieuw speelt
+            e.target.classList.remove("in");
+            if (e.target.classList.contains("max-mark")) e.target.querySelector("svg").classList.remove("laid");
           }
         });
+      }, { threshold: 0.2, rootMargin: "0px 0px -8% 0px" });
+      document.querySelectorAll(".rv").forEach((el) => io.observe(el));
+
+      /* ================= FORM ================= */
+      const form = document.getElementById("contactForm");
+      const statusEl = document.getElementById("formStatus");
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        statusEl.textContent = T[lang]["f.sending"];
+        try {
+          const res = await fetch(form.action, { method: "POST", headers: { Accept: "application/json" }, body: new FormData(form) });
+          const data = await res.json();
+          if (!data.success) throw new Error(data.message);
+          document.getElementById("formWrap").classList.add("sent");
+          statusEl.textContent = "";
+        } catch (err) {
+          statusEl.textContent = T[lang]["f.error"];
+        }
+      });
+
+      /* ================= INIT ================= */
+      setLang(lang);
+      drawHero();
+      drawProcess();
+      // eerst één frame tekenen in de beginstand, dan pas leggen (setTimeout i.p.v. rAF: werkt ook in achtergrondtabs)
+      heroWall.getBoundingClientRect();
+      setTimeout(() => {
+        document.body.classList.add("ready");
+        heroWall.classList.add("laid");
+      }, 40);
+      setTimeout(() => heroWall.classList.add("settled"), reduce ? 0 : 2800);
+
+      let rt;
+      let lastW = innerWidth;
+      addEventListener("resize", () => {
+        clearTimeout(rt);
+        rt = setTimeout(() => {
+          if (innerWidth === lastW) return; // mobiele adresbalk: niet opnieuw bouwen
+          lastW = innerWidth;
+          drawHero();
+          heroWall.classList.add("laid", "settled");
+          drawProcess();
+          renderWall(false);
+        }, 180);
       });
     </script>
     <!-- ===== COOKIEMELDING ===== -->
@@ -1359,6 +1395,246 @@
         var saved = null;
         try { saved = localStorage.getItem("nuxio-consent"); } catch (e) {}
         if (saved !== "granted" && saved !== "denied") setTimeout(open, 900);
+      })();
+    </script>
+    <!-- ===== CHATBOT (praat alleen over Nuxio; backend: /api/chat) ===== -->
+    <style>
+      .nx-launch {
+        position: fixed; right: 20px; bottom: 20px; z-index: 90;
+        width: 60px; height: 60px; padding: 0; border: 0; border-radius: 6px; cursor: pointer;
+        display: grid; place-items: center;
+        background: var(--green);
+        box-shadow: inset 0 3px 0 rgba(255,255,255,.18), inset 3px 0 0 rgba(255,255,255,.08), inset 0 -4px 0 rgba(0,0,0,.28), inset -3px 0 0 rgba(0,0,0,.16), 0 10px 30px rgba(20,48,36,.28);
+        transition: transform 260ms var(--ease-out), opacity 200ms ease, background-color 200ms ease;
+      }
+      .nx-launch svg { width: 32px; height: 23px; }
+      .nx-launch:active { transform: scale(.95); }
+      @media (hover: hover) and (pointer: fine) { .nx-launch:hover { background: var(--green-deep); transform: translateY(-2px); } }
+      .nx-launch.hide { opacity: 0; transform: translateY(12px) scale(.9); pointer-events: none; }
+      body.nx-ck-open .nx-launch { transform: translateY(var(--nx-ck-shift, 0px)); }
+
+      /* tekstballon naast de knop: laat zien dat het een chat is */
+      .nx-bubble {
+        position: fixed; right: 92px; bottom: 26px; z-index: 90;
+        display: flex; align-items: center; gap: 4px;
+        max-width: min(260px, calc(100vw - 120px));
+        padding: 10px 6px 10px 14px; border-radius: 8px 8px 2px 8px;
+        background: var(--white); color: var(--ink);
+        font: 600 15px/1.35 var(--body);
+        box-shadow: 0 10px 30px rgba(20,48,36,.18), 0 0 0 1px rgba(20,48,36,.08);
+        cursor: pointer;
+        opacity: 0; transform: translateX(8px) scale(.96); transform-origin: right bottom; visibility: hidden;
+        transition: opacity 200ms ease, transform 320ms var(--ease-out), visibility 0s linear 320ms;
+      }
+      .nx-bubble::after { content: ""; position: absolute; right: -6px; bottom: 10px; width: 12px; height: 12px; background: var(--white); transform: rotate(45deg); box-shadow: 1px -1px 0 rgba(20,48,36,.08); }
+      .nx-bubble.show { opacity: 1; transform: none; visibility: visible; transition: opacity 200ms ease, transform 320ms var(--ease-out); }
+      .nx-bubble .x { flex: none; width: 28px; height: 28px; border: 0; border-radius: 4px; background: transparent; color: var(--muted); cursor: pointer; display: grid; place-items: center; position: relative; z-index: 1; }
+      .nx-bubble .x:hover { background: var(--cream); color: var(--ink); }
+      body.nx-ck-open .nx-bubble { opacity: 0; visibility: hidden; }
+
+      .nx-panel {
+        position: fixed; right: 20px; bottom: 20px; z-index: 95;
+        width: min(400px, calc(100vw - 32px)); height: min(620px, calc(100dvh - 40px));
+        display: flex; flex-direction: column; overflow: hidden;
+        background: var(--cream); border-radius: 8px;
+        box-shadow: 0 24px 70px rgba(20,48,36,.30), 0 0 0 1px rgba(20,48,36,.08);
+        transform-origin: bottom right;
+        opacity: 0; transform: translateY(14px) scale(.97); visibility: hidden;
+        transition: opacity 200ms ease, transform 320ms var(--ease-out), visibility 0s linear 320ms;
+      }
+      .nx-panel.open { opacity: 1; transform: none; visibility: visible; transition: opacity 200ms ease, transform 320ms var(--ease-out); }
+
+      .nx-head { display: flex; align-items: center; gap: 12px; padding: 16px 16px 16px 18px; background: var(--green-deep); color: var(--cream); }
+      .nx-head svg.m { width: 34px; height: 24px; flex: none; }
+      .nx-head b { display: block; font-family: var(--display); font-size: 17px; color: #fff; line-height: 1.2; }
+      .nx-head small { display: block; font-size: 13px; color: rgba(247,245,240,.72); }
+      .nx-close { margin-left: auto; width: 40px; height: 40px; border: 0; border-radius: 4px; background: transparent; color: var(--cream); cursor: pointer; display: grid; place-items: center; }
+      .nx-close:hover { background: rgba(255,255,255,.08); }
+
+      .nx-log { flex: 1; overflow-y: auto; padding: 18px 16px 8px; display: flex; flex-direction: column; gap: 10px; overscroll-behavior: contain; }
+      .nx-msg { max-width: 86%; padding: 11px 14px; border-radius: 6px; font-size: 15px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; animation: nxIn 260ms var(--ease-out) both; }
+      .nx-msg.bot { align-self: flex-start; background: var(--white); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); border-bottom-left-radius: 2px; }
+      .nx-msg.user { align-self: flex-end; background: var(--green); color: #fff; border-bottom-right-radius: 2px; }
+      .nx-msg a { color: var(--green); font-weight: 600; }
+      .nx-msg .btn { --bh: 44px; margin-top: 10px; padding: 0 18px; font-size: 15px; color: #fff; }
+      @keyframes nxIn { from { opacity: 0; transform: translateY(6px); } }
+
+      /* typen = drie steentjes die gemetseld worden */
+      .nx-typing { align-self: flex-start; display: flex; gap: 4px; padding: 14px; background: var(--white); border-radius: 6px; box-shadow: inset 0 0 0 1px var(--line); }
+      .nx-typing i { width: 14px; height: 8px; border-radius: 1px; background: var(--green); box-shadow: inset 0 2px 0 rgba(255,255,255,.18), inset 0 -2px 0 rgba(0,0,0,.25); animation: nxBrick 1s var(--ease-in-out) infinite; }
+      .nx-typing i:nth-child(2) { animation-delay: .15s; } .nx-typing i:nth-child(3) { animation-delay: .3s; }
+      @keyframes nxBrick { 0%, 100% { transform: translateY(0); opacity: .35; } 40% { transform: translateY(-5px); opacity: 1; } }
+
+      .nx-sugg { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px 12px; }
+      .nx-sugg button { border: 0; cursor: pointer; padding: 8px 12px; border-radius: 4px; font: 600 14px var(--body); color: var(--green-deep); background: var(--white); box-shadow: inset 0 0 0 1.5px rgba(42,92,69,.35); transition: background-color 160ms ease, transform 160ms var(--ease-out); }
+      .nx-sugg button:active { transform: scale(.97); }
+      @media (hover: hover) and (pointer: fine) { .nx-sugg button:hover { background: #eef3ef; } }
+
+      .nx-form { display: flex; gap: 8px; padding: 12px 12px 8px; border-top: 1px solid var(--line); background: var(--white); }
+      .nx-form input { flex: 1; min-width: 0; height: 46px; padding: 0 14px; border: 0; border-radius: 4px; background: var(--cream); font: 16px var(--body); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+      .nx-form input::placeholder { color: var(--muted); opacity: 1; }
+      .nx-form input:focus { outline: none; box-shadow: inset 0 0 0 2px var(--green); }
+      .nx-form button { --bh: 46px; width: 46px; padding: 0; }
+      .nx-form button:disabled { opacity: .5; cursor: default; }
+      .nx-fine { margin: 0; padding: 0 14px 12px; background: var(--white); font-size: 12px; line-height: 1.4; color: var(--muted); }
+
+      @media (max-width: 560px) {
+        .nx-launch { right: 14px; bottom: 14px; width: 54px; height: 54px; }
+        .nx-bubble { right: 80px; bottom: 19px; font-size: 14px; }
+        .nx-panel { right: 0; bottom: 0; width: 100vw; height: 100dvh; border-radius: 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .nx-panel, .nx-launch, .nx-msg, .nx-bubble { transition: none; animation: none; }
+        .nx-typing i { animation: none; opacity: .7; }
+      }
+    </style>
+
+    <button type="button" class="nx-launch" id="nxLaunch" aria-controls="nxPanel" aria-expanded="false" aria-label="Chat met Nuxio">
+      <svg viewBox="110 180 590 415" aria-hidden="true"><polygon points="265,192 390,192 243,583 122,583" fill="#F7F5F0"/><polygon points="400,228 483,383 428,527 343,375" fill="#F7F5F0" opacity=".75"/><polygon points="567,192 688,192 548,583 428,583" fill="#F7F5F0"/></svg>
+    </button>
+    <div class="nx-bubble" id="nxBubble" role="status">
+      <span id="nxBubbleTxt">Vragen over je website? Stel ze hier.</span>
+      <button type="button" class="x" id="nxBubbleX" aria-label="Verbergen"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2L2 10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </div>
+
+    <section class="nx-panel" id="nxPanel" role="dialog" aria-modal="false" aria-labelledby="nxTitle">
+      <header class="nx-head">
+        <svg class="m" viewBox="110 180 590 415" aria-hidden="true"><polygon points="265,192 390,192 243,583 122,583" fill="#F7F5F0"/><polygon points="400,228 483,383 428,527 343,375" fill="#3A7A5C"/><polygon points="567,192 688,192 548,583 428,583" fill="#F7F5F0"/></svg>
+        <div><b id="nxTitle">Vraag het Nuxio</b><small id="nxSub">AI-assistent</small></div>
+        <button type="button" class="nx-close" id="nxClose" aria-label="Sluiten"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      </header>
+      <div class="nx-log" id="nxLog" aria-live="polite"></div>
+      <div class="nx-sugg" id="nxSugg"></div>
+      <form class="nx-form" id="nxForm" autocomplete="off">
+        <input id="nxInput" type="text" maxlength="500" aria-label="Je vraag" />
+        <button class="btn btn-brick" id="nxSend" type="submit" aria-label="Verstuur"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </form>
+      <p class="nx-fine" id="nxFine"></p>
+    </section>
+
+    <script>
+      (function () {
+        var S = {
+          nl: {
+            launch: "Chat met Nuxio", bubble: "Vragen over je website? Stel ze hier.", hide: "Verbergen", title: "Vraag het Nuxio", sub: "AI-assistent",
+            hello: "Hoi! Ik beantwoord je vragen over Nuxio: websites op maat, hoe het werkt en wat je kunt verwachten. Waar ben je benieuwd naar?",
+            ph: "Stel je vraag over Nuxio...", cta: "Plan een gesprek", close: "Sluiten", send: "Verstuur",
+            fine: "Antwoorden komen van AI (Google Gemini) en kunnen afwijken. Deel geen persoonlijke gegevens. Prijs en planning hoor je altijd van Max.",
+            sugg: ["Hoe werkt het?", "Wat kost een website?", "Hoe snel staat mijn site live?", "Wie is Max?"],
+            err: "Geen verbinding. Probeer het opnieuw of mail naar support@nuxio.nl."
+          },
+          en: {
+            launch: "Chat with Nuxio", bubble: "Questions about your website? Ask here.", hide: "Hide", title: "Ask Nuxio", sub: "AI assistant",
+            hello: "Hi! I answer your questions about Nuxio: custom websites, how it works and what to expect. What would you like to know?",
+            ph: "Ask your question about Nuxio...", cta: "Plan a call", close: "Close", send: "Send",
+            fine: "Answers are generated by AI (Google Gemini) and may be off. Don't share personal details. Price and planning always come from Max.",
+            sugg: ["How does it work?", "What does a website cost?", "How fast is my site live?", "Who is Max?"],
+            err: "No connection. Try again or email support@nuxio.nl."
+          }
+        };
+        var $ = function (id) { return document.getElementById(id); };
+        var launch = $("nxLaunch"), panel = $("nxPanel"), log = $("nxLog"), sugg = $("nxSugg"), form = $("nxForm"), input = $("nxInput"), send = $("nxSend");
+        var history = [], busy = false, started = false;
+        var L = function () { return document.documentElement.lang === "en" ? "en" : "nl"; };
+
+        function esc(s) { return s.replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+        function linkify(s) { return esc(s).replace(/support@nuxio\.nl/g, '<a href="mailto:support@nuxio.nl">support@nuxio.nl</a>'); }
+
+        function add(role, text, cta) {
+          var d = document.createElement("div");
+          d.className = "nx-msg " + role;
+          d.innerHTML = role === "bot" ? linkify(text) : esc(text);
+          if (cta) {
+            var a = document.createElement("a");
+            a.className = "btn btn-brick"; a.href = "#contact";
+            a.innerHTML = esc(S[L()].cta) + ' <span class="arrow" aria-hidden="true">&rarr;</span>';
+            a.addEventListener("click", function () { close(); });
+            d.appendChild(document.createElement("br"));
+            d.appendChild(a);
+          }
+          log.appendChild(d);
+          log.scrollTop = log.scrollHeight;
+        }
+        function typing(on) {
+          var t = log.querySelector(".nx-typing");
+          if (on && !t) { t = document.createElement("div"); t.className = "nx-typing"; t.innerHTML = "<i></i><i></i><i></i>"; log.appendChild(t); log.scrollTop = log.scrollHeight; }
+          if (!on && t) t.remove();
+        }
+        function renderSugg() {
+          sugg.innerHTML = "";
+          if (history.length) return;
+          S[L()].sugg.forEach(function (q) {
+            var b = document.createElement("button"); b.type = "button"; b.textContent = q;
+            b.addEventListener("click", function () { ask(q); });
+            sugg.appendChild(b);
+          });
+        }
+        function applyLang() {
+          var t = S[L()];
+          launch.setAttribute("aria-label", t.launch); $("nxBubbleTxt").textContent = t.bubble; $("nxBubbleX").setAttribute("aria-label", t.hide); $("nxTitle").textContent = t.title; $("nxSub").textContent = t.sub;
+          input.placeholder = t.ph; $("nxFine").textContent = t.fine;
+          $("nxClose").setAttribute("aria-label", t.close); send.setAttribute("aria-label", t.send);
+          var first = log.querySelector(".nx-msg.bot");
+          if (first && !history.length) first.innerHTML = linkify(t.hello);
+          renderSugg();
+        }
+
+        var bubble = $("nxBubble"), bubbleOff = false;
+        try { bubbleOff = sessionStorage.getItem("nx-bubble") === "off"; } catch (e) {}
+        function hideBubble(remember) {
+          bubble.classList.remove("show");
+          if (remember) { bubbleOff = true; try { sessionStorage.setItem("nx-bubble", "off"); } catch (e) {} }
+        }
+        if (!bubbleOff) setTimeout(function () { if (!bubbleOff && !panel.classList.contains("open")) bubble.classList.add("show"); }, 2500);
+        bubble.addEventListener("click", function (e) { if (e.target.closest(".x")) { hideBubble(true); return; } open(); });
+
+        function open() {
+          hideBubble(true);
+          if (!started) { started = true; add("bot", S[L()].hello); renderSugg(); }
+          panel.classList.add("open"); launch.classList.add("hide"); launch.setAttribute("aria-expanded", "true");
+          setTimeout(function () { input.focus(); }, 60);
+        }
+        function close() {
+          panel.classList.remove("open"); launch.classList.remove("hide"); launch.setAttribute("aria-expanded", "false");
+        }
+
+        async function ask(q) {
+          q = (q || "").trim();
+          if (!q || busy) return;
+          busy = true; send.disabled = true; input.value = "";
+          add("user", q); sugg.innerHTML = ""; typing(true);
+          var past = history.slice(-8);
+          history.push({ role: "user", text: q });
+          try {
+            var r = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: q, history: past, lang: L() }) });
+            var data = await r.json();
+            typing(false);
+            var a = data.answer || S[L()].err;
+            add("bot", a, !!data.show_contact);
+            history.push({ role: "bot", text: a });
+          } catch (e) {
+            typing(false); add("bot", S[L()].err);
+          }
+          busy = false; send.disabled = false; input.focus();
+        }
+
+        launch.addEventListener("click", open);
+        $("nxClose").addEventListener("click", close);
+        document.addEventListener("keydown", function (e) { if (e.key === "Escape" && panel.classList.contains("open")) { close(); launch.focus(); } });
+        form.addEventListener("submit", function (e) { e.preventDefault(); ask(input.value); });
+
+        // taal volgt de NL/EN-wissel van de site
+        new MutationObserver(applyLang).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+        applyLang();
+
+        // niet achter de cookiemelding: knop schuift omhoog zolang die zichtbaar is
+        var ck = $("cookieBar");
+        function ckShift() {
+          var on = ck && ck.classList.contains("show");
+          document.body.classList.toggle("nx-ck-open", !!on);
+          if (on) document.body.style.setProperty("--nx-ck-shift", -(ck.offsetHeight + 12) + "px");
+        }
+        if (ck) { new MutationObserver(ckShift).observe(ck, { attributes: true, attributeFilter: ["class"] }); ckShift(); }
       })();
     </script>
   </body>
