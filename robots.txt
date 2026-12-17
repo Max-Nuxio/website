@@ -1,0 +1,51 @@
+# robots.txt voor https://www.nuxio.nl/
+# Zoekmachines en AI-zoekfuncties mogen alles lezen. AI-modeltraining is niet toegestaan.
+
+# --- Zoekcrawlers (zorgen dat Nuxio in zoekresultaten en AI-antwoorden kan verschijnen) ---
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+# --- Fetchers die een gebruiker zelf aanstuurt (bv. 'lees deze pagina') ---
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+# --- Crawlers voor modeltraining: geen toestemming ---
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: Applebot-Extended
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+# --- Alle overige bots ---
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://www.nuxio.nl/sitemap.xml
